@@ -1,284 +1,1116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diya Bajaj | Software Engineering, Applied AI &amp; Open-Data Systems</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Diya Bajaj — Software &amp; AI Engineer · Bengaluru</title>
+  <meta
+    name="description"
+    content="Portfolio of Diya Bajaj — Software & AI Engineer in Bengaluru building fast offline-first FinTech PWAs (Dhann), grounded RAG copilots, and interactive Indian open-data explorers."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f2e9;
+      --bg-elev: #ffffff;
+      --bg-soft: #ede6d7;
+      --ink: #121714;
+      --ink-muted: #56605a;
+      --border: #dfd6c3;
+      --emerald: #0f513d;
+      --emerald-bright: #197357;
+      --gold: #c68f22;
+      --vermilion: #d94e28;
+      --indigo: #4338ca;
+      --cyan: #0891b2;
+      --shadow: 0 12px 36px -14px rgba(18, 23, 20, 0.12);
+      --shadow-lg: 0 24px 60px -20px rgba(15, 81, 61, 0.22);
+      --grid-dot: rgba(18, 23, 20, 0.08);
+    }
+
+    .dark {
+      --bg: #0c1210;
+      --bg-elev: #131d19;
+      --bg-soft: #1a2822;
+      --ink: #f4f0e6;
+      --ink-muted: #98aba1;
+      --border: #243830;
+      --emerald: #34d399;
+      --emerald-bright: #6ee7b7;
+      --gold: #f0c257;
+      --vermilion: #fb714c;
+      --indigo: #818cf8;
+      --cyan: #22d3ee;
+      --shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 28px 65px -20px rgba(0, 0, 0, 0.72);
+      --grid-dot: rgba(244, 240, 230, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    /* Subtle architectural dot grid backdrop */
+    .bg-grid {
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .font-serif-display {
+      font-family: 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Floating glass nav */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      max-width: 1120px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Ambient floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(72px);
+      pointer-events: none;
+      opacity: 0.32;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .dark .orb { opacity: 0.2; }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.08); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.7); opacity: 0.35; }
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .animate-dash { animation: dashFlow 2.6s linear infinite; }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+
+    .pulse-ring {
+      position: relative;
+      display: inline-flex;
+      width: 9px;
+      height: 9px;
+    }
+    .pulse-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #10b981;
+      animation: pulseDot 2s ease-out infinite;
+    }
+    .pulse-ring::after {
+      content: "";
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Cards with pointer spotlight */
+    .studio-card {
+      position: relative;
+      border-radius: 24px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 240ms ease,
+                  box-shadow 240ms ease;
+    }
+    .studio-card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--emerald) 55%, var(--border));
+      box-shadow: var(--shadow-lg);
+    }
+    .studio-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 260ms ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 30%),
+        color-mix(in srgb, var(--gold) 14%, transparent),
+        transparent 62%
+      );
+    }
+    .studio-card:hover::after { opacity: 1; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--emerald) 65%, transparent);
+    }
+    .dark .btn-primary { color: #072219; }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    .btn-gold {
+      background: #f0c257;
+      color: #14221b;
+      box-shadow: 0 8px 22px -8px rgba(240, 194, 87, 0.55);
+    }
+    .btn-gold:hover { transform: translateY(-1px); background: #f6d174; }
+
+    .btn-ghost {
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; border-radius: 11px; }
+
+    /* Filter chips */
+    .filter-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .filter-chip:hover { color: var(--ink); border-color: var(--ink-muted); }
+    .filter-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Mini live SIP slider inside Dhann flagship card */
+    input[type='range'].mini-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type='range'].mini-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #f5cf6d;
+      border: 3px solid #0b3a2c;
+      box-shadow: 0 0 0 3px rgba(245, 207, 109, 0.35);
+      transition: transform 100ms ease;
+    }
+    input[type='range'].mini-slider::-webkit-slider-thumb:hover { transform: scale(1.16); }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 12px;
+      animation: marquee 34s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Responsive grids */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .col-12 { grid-column: span 12 / span 12; }
+    .col-6 { grid-column: span 12 / span 12; }
+    .col-4 { grid-column: span 12 / span 12; }
+    .col-3 { grid-column: span 6 / span 6; }
+
+    @media (min-width: 768px) {
+      .col-6 { grid-column: span 6 / span 6; }
+      .col-4 { grid-column: span 4 / span 4; }
+      .col-3 { grid-column: span 3 / span 3; }
+    }
+
+    .nav-links { display: none; }
+    .clock-pill { display: none; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; align-items: center; gap: 22px; }
+      .clock-pill { display: inline-block; }
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-split { grid-template-columns: 1.35fr 0.9fr; }
+    }
+
+    .flagship-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .flagship-split { grid-template-columns: 1.15fr 1fr; }
+    }
+
+    .card-preview {
+      height: 158px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .hidden-card { display: none !important; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: #0f513d;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(245, 207, 109, 0.45);
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.35);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms ease;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 space-y-16">
-    <!-- Hero -->
-    <header class="space-y-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Bengaluru, India · Open to Full-Time &amp; Internship Roles (Immediate Joiner)
-      </div>
-
-      <div class="space-y-3">
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-          Diya Bajaj
-        </h1>
-        <p class="text-lg sm:text-xl text-slate-300 max-w-3xl leading-relaxed">
-          Computer Science Engineering graduate (<span class="text-white font-semibold">8.66 CGPA</span>) building grounded AI systems, interactive SQL &amp; open-data explorers, and automated test pipelines. Solved <span class="text-emerald-300 font-semibold">524+ algorithmic problems</span> on LeetCode.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-3 pt-1">
-        <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition">
-          Try Dhann (धन्न) PWA &rarr;
-        </a>
-        <a href="https://diyu04.github.io/finlens-ai/" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
-          Try FinLens AI &rarr;
-        </a>
-        <a href="https://diyu04.github.io/docpilot-ai/" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
-          Try DocPilot RAG &rarr;
-        </a>
-        <a href="https://diyu04.github.io/try-this-repo/" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-semibold text-sm transition">
-          Try This Repo Blog &rarr;
-        </a>
-        <a href="https://www.linkedin.com/in/diyabajaj-in/" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition">
-          LinkedIn
-        </a>
-        <a href="https://leetcode.com/u/CodingDiva/" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition">
-          LeetCode (524+)
-        </a>
-        <a href="https://github.com/Diyu04" target="_blank" rel="noopener"
-           class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition">
-          GitHub (@Diyu04)
-        </a>
-        <a href="mailto:diyabajaj04@gmail.com"
-           class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition">
-          diyabajaj04@gmail.com
-        </a>
-      </div>
-    </header>
-
-    <!-- Metrics Strip -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-      <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-        <div class="text-2xl font-bold text-white">8.66 / 10</div>
-        <div class="text-xs text-slate-400 mt-1">B.E. CSE CGPA (2021-2025)</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-        <div class="text-2xl font-bold text-emerald-300">524+</div>
-        <div class="text-xs text-slate-400 mt-1">LeetCode DSA Problems Solved</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-        <div class="text-2xl font-bold text-cyan-300">7 Live Apps</div>
-        <div class="text-xs text-slate-400 mt-1">Zero-Login AI, FinTech &amp; OSS Systems</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-        <div class="text-2xl font-bold text-purple-300">95.8% / 93.2%</div>
-        <div class="text-xs text-slate-400 mt-1">CBSE Class X &amp; XII Distinction</div>
-      </div>
-    </section>
-
-    <!-- Featured Live Projects -->
-    <section class="space-y-6">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-2xl font-bold text-white">Live Interactive AI &amp; Data Systems</h2>
-        <span class="text-xs text-slate-400">1-click browser demos · CI tested</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Dhann (धन्न) Flagship Showcase -->
-        <article class="md:col-span-2 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-emerald-950/90 via-slate-900/95 to-amber-950/40 border border-amber-400/35 hover:border-amber-300/60 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35">
-                ★ New Flagship · Offline-First Indian FinTech PWA
-              </span>
-              <span class="text-xs text-emerald-200/80">React 19 · TypeScript · Vite · 115 KB gzip · 20/20 Vitest</span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-white">Dhann (धन्न): Indian Personal Finance &amp; 8-Step Wealth Yatra</h3>
-            <p class="text-sm text-slate-200/90 leading-relaxed max-w-4xl">
-              Sub-150ms offline-first wealth planner with 120fps native sliders, pure-SVG interactive charts, Light/Dark modes, and bilingual English + हिन्दी support. Features a connected 8-Step <em>Dhann Yatra</em> Net-Worth readiness dashboard alongside 10 verified Indian financial calculators — including FY 2025-26 Income Tax (₹12L Section 87A rebate + marginal relief vs Old Regime HRA/80C), SIP &amp; XIRR, Home Loan Prepayment vs SIP (12.5% LTCG), EPF ₹15K EPS cap split, PPF, FD (Sec 194A TDS), NPS, Car Loan, FIRE, and Retirement Planner.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition">
-              Launch Dhann PWA &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/dhann" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-            <a href="https://github.com/Diyu04/dhann/releases/latest/download/dhann-v1.0.0.apk" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 font-medium text-xs transition">
-              Android APK
-            </a>
-          </div>
-        </article>
-
-        <!-- FinLens AI -->
-        <article class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                Text-to-SQL · Financial Analytics
-              </span>
-              <span class="text-xs text-slate-400">JavaScript · Custom SQL · Gemini · CI</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">FinLens AI: UPI Storyboard &amp; Live SQL Analyst</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Parses raw Indian UPI and bank statement CSVs 100% client-side, auto-categorizes noisy merchant strings, flags multi-month subscription leaks and late-night impulse spend, and translates plain-English questions into live read-only SQL queries.
-            </p>
-          </div>
-          <div class="flex gap-3 pt-1">
-            <a href="https://diyu04.github.io/finlens-ai/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition">
-              Launch Live Demo &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/finlens-ai" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-          </div>
-        </article>
-
-        <!-- DocPilot AI -->
-        <article class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                Grounded RAG · Retrieval Evals
-              </span>
-              <span class="text-xs text-slate-400">BM25 · Citations · 15-Case Eval · CI</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">DocPilot AI: Grounded RAG &amp; Eval Copilot</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Document and meeting intelligence copilot featuring a sentence-aware overlapping chunker, Okapi BM25 retrieval score inspector, clickable inline passage citations, and a built-in 15-case RAG evaluation benchmark.
-            </p>
-          </div>
-          <div class="flex gap-3 pt-1">
-            <a href="https://diyu04.github.io/docpilot-ai/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs transition">
-              Launch Live Demo &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/docpilot-ai" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-          </div>
-        </article>
-
-        <!-- Namma Bengaluru Pulse -->
-        <article class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-purple-500/50 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                Civic Open Data · Geospatial
-              </span>
-              <span class="text-xs text-slate-400">Leaflet · BMRCL RTI · BBMP · IISc</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">Namma Bengaluru Pulse: Metro, Budget &amp; Water Explorer</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Interactive map and grounded AI analyst combining 33.8M BMRCL hourly Namma Metro rides across 83 stations, ₹19,927 Cr of BBMP municipal budget allocations, and IISc's 80 groundwater-stressed wards.
-            </p>
-          </div>
-          <div class="flex gap-3 pt-1">
-            <a href="https://diyu04.github.io/namma-bengaluru-pulse/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-purple-500 hover:bg-purple-400 text-slate-950 font-semibold text-xs transition">
-              Launch Live Demo &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/namma-bengaluru-pulse" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-          </div>
-        </article>
-
-        <!-- India Skies DGCA -->
-        <article class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                Aviation Analytics · 142 Months
-              </span>
-              <span class="text-xs text-slate-400">DGCA · Route Radar · Chart.js</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">India Skies: 12-Year DGCA Aviation Explorer</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Interactive 50-airport and 220-corridor route radar analyzing 142 months (2015-2026) of official DGCA passenger traffic, airline load factors, HHI concentration, and Bengaluru's surge past Mumbai CSMIA.
-            </p>
-          </div>
-          <div class="flex gap-3 pt-1">
-            <a href="https://diyu04.github.io/india-skies-dgca/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition">
-              Launch Live Demo &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/india-skies-dgca" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-          </div>
-        </article>
-
-        <!-- India Macro & UPI Pulse -->
-        <article class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/50 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30">
-                Macroeconomics &amp; NPCI Payments · 128 Months
-              </span>
-              <span class="text-xs text-slate-400">NPCI · RBI · World Bank API</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">India Macro &amp; UPI Pulse (2016-2026)</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Pairs 128 consecutive months of official NPCI UPI payment statistics (P2P vs P2M merchant takeover, ticket-size compression, top apps &amp; remitter banks) with World Bank GDP/CPI series and RBI policy rates.
-            </p>
-          </div>
-          <div class="flex gap-3 pt-1">
-            <a href="https://diyu04.github.io/india-macro-upi/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs transition">
-              Launch Live Demo &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/india-macro-upi" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-          </div>
-        </article>
-
-        <!-- Try This Repo -->
-        <article class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-orange-500/50 transition flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
-                Interactive Tech Blog · Multi-Repo Benchmarks
-              </span>
-              <span class="text-xs text-slate-400">DuckDB 2.0 · Polars · Hono · MarkItDown</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">Try This Repo: 5-Min OSS Guides &amp; Stack Recipes</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Interactive engineering tutorials with real local benchmarks: 10M UPI rows queried in 35.7ms in DuckDB 2.0 (325x vs SQLite), Zero-Copy Apache Arrow recon across Pydantic + Polars + DuckDB, and zero-cloud MarkItDown + BM25 + Hono RAG.
-            </p>
-          </div>
-          <div class="flex gap-3 pt-1">
-            <a href="https://diyu04.github.io/try-this-repo/" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-orange-400 hover:bg-orange-300 text-slate-950 font-semibold text-xs transition">
-              Read Interactive Guides &rarr;
-            </a>
-            <a href="https://github.com/Diyu04/try-this-repo" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              GitHub Repo
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <footer class="text-center text-xs text-slate-500 pt-4 border-t border-slate-900">
-      &copy; 2027 Diya Bajaj · Bengaluru, Karnataka · <a href="mailto:diyabajaj04@gmail.com" class="text-slate-400 hover:text-white">diyabajaj04@gmail.com</a>
-    </footer>
+<body class="bg-grid">
+  <!-- Ambient Background Orbs -->
+  <div style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;">
+    <div class="orb" style="width:420px;height:420px;top:-110px;left:-90px;background:#197357;"></div>
+    <div class="orb" style="width:360px;height:360px;top:90px;right:-100px;background:#e5b94e;animation-delay:-5s;"></div>
+    <div class="orb" style="width:320px;height:320px;bottom:-120px;left:35%;background:#d94e28;animation-delay:-9s;"></div>
   </div>
+
+  <!-- Floating Glass Navbar -->
+  <div class="nav-wrap">
+    <nav class="nav-pill">
+      <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);">
+        <span style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#0f513d,#1c7a5d);color:#f5cf6d;display:grid;place-items:center;font-weight:800;font-size:14px;">DB</span>
+        <span style="font-weight:800;font-size:14.5px;letter-spacing:-0.01em;">Diya Bajaj</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#work" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Live Apps</a>
+        <a href="#oss" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Open Source</a>
+        <a href="#stack" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Stack &amp; Bio</a>
+        <a href="#connect" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Contact</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span id="blr-clock" class="font-mono-code clock-pill" style="font-size:11.5px;color:var(--ink-muted);padding:5px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);white-space:nowrap;"></span>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          style="width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px;">
+          ☾
+        </button>
+        <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          Try Dhann ↗
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top" class="container" style="padding-top:46px;padding-bottom:84px;">
+    <!-- HERO -->
+    <section class="hero-split" style="padding:18px 0 42px;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:inline-flex;align-items:center;gap:9px;align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);box-shadow:var(--shadow);">
+          <span class="pulse-ring"></span>
+          <span>Bengaluru, India · Open to Full-Time SWE &amp; AI Roles</span>
+        </div>
+
+        <h1 style="margin:0;font-size:clamp(2.55rem, 6vw, 4.35rem);line-height:1.03;font-weight:800;letter-spacing:-0.03em;">
+          Building <span class="font-serif-display" style="font-style:italic;font-weight:400;color:var(--emerald);">fast, clickable</span><br />
+          AI &amp; Indian FinTech software.
+        </h1>
+
+        <p style="margin:0;font-size:16.5px;line-height:1.65;color:var(--ink-muted);max-width:560px;">
+          I'm <strong style="color:var(--ink);">Diya Bajaj</strong> — CS Engineering grad (<strong style="color:var(--ink);">8.66 CGPA</strong>) turning messy real-world Indian datasets, personal finance math, and RAG workflows into sub-second browser apps anyone can test with one click.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+          <a href="#work" class="btn btn-primary">Explore 7 Live Apps ↓</a>
+          <a href="https://github.com/Diyu04" target="_blank" rel="noopener" class="btn btn-ghost">GitHub @Diyu04 ↗</a>
+          <a href="https://www.linkedin.com/in/diyabajaj-in/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/CodingDiva/" target="_blank" rel="noopener" class="btn btn-ghost">LeetCode 524+ ↗</a>
+        </div>
+      </div>
+
+      <!-- Interactive Right Studio Snapshot -->
+      <div class="studio-card" style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="font-mono-code" style="font-size:11px;font-weight:600;color:var(--emerald);text-transform:uppercase;letter-spacing:0.08em;">● Builder Telemetry</span>
+          <span class="font-mono-code" style="font-size:11px;color:var(--ink-muted);">v2026 · Zero-Login Demos</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
+            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--ink);" data-count="7">7</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">Live Production Apps</div>
+          </div>
+          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
+            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--emerald);" data-count="524" data-suffix="+">524+</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">LeetCode DSA Solved</div>
+          </div>
+          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
+            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--gold);">8.66</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">B.E. CSE CGPA / 10</div>
+          </div>
+          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
+            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--vermilion);" data-count="3">3</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">Active High-★ OSS PRs</div>
+          </div>
+        </div>
+
+        <div style="padding:13px 15px;border-radius:15px;background:linear-gradient(135deg,#0d3f30,#16634b);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:#f5cf6d;font-weight:700;">Latest Release</div>
+            <div style="font-size:14px;font-weight:800;margin-top:2px;">Dhann (धन्न) v2.0 — 115KB PWA</div>
+            <div style="font-size:11.5px;color:rgba(255,255,255,0.8);">87× smaller than Flutter Web · 120fps sliders</div>
+          </div>
+          <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Open ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE APPS & INTERACTIVE SHOWCASE -->
+    <section id="work" style="padding-top:26px;">
+      <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;">
+        <div>
+          <span class="font-mono-code" style="font-size:11.5px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;">Shipped Products</span>
+          <h2 style="margin:4px 0 0;font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-0.025em;">
+            Live Interactive Systems
+          </h2>
+        </div>
+
+        <div id="filters" style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="filter-chip active" data-filter="all">All (7)</button>
+          <button class="filter-chip" data-filter="fintech">FinTech</button>
+          <button class="filter-chip" data-filter="ai">Applied AI</button>
+          <button class="filter-chip" data-filter="data">Open Data</button>
+          <button class="filter-chip" data-filter="dev">Dev &amp; Benchmarks</button>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- 1. FLAGSHIP: DHANN (WITH LIVE WORKING MINI SIP DEMO!) -->
+        <article class="studio-card col-12 reveal project-card" data-cat="fintech"
+          style="background:linear-gradient(128deg,#0a3629 0%,#125440 52%,#1c6d52 84%,#8d671d 145%);border-color:rgba(245,207,109,0.38);color:#fff;padding:28px;">
+          <div class="flagship-split">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <span style="padding:4px 11px;border-radius:999px;background:rgba(245,207,109,0.18);border:1px solid rgba(245,207,109,0.45);color:#f7d87c;font-size:11px;font-weight:800;">
+                  ★ FLAGSHIP RELEASE · 115 KB OFFLINE PWA
+                </span>
+                <span class="font-mono-code" style="font-size:11px;color:rgba(255,255,255,0.75);">React 19 · TypeScript · Pure SVG · 20/20 Vitest</span>
+              </div>
+
+              <h3 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.12;letter-spacing:-0.02em;">
+                <span class="font-serif-display" style="color:#f7d87c;font-weight:400;">धन्न</span> Dhann — Indian Personal Finance &amp; 8-Step Wealth Yatra
+              </h3>
+
+              <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(236,253,245,0.88);">
+                Rebuilt from a 10MB Flutter canvas bundle into a sub-150ms native DOM PWA with 120fps sliders, bilingual <strong>EN / हिन्दी</strong>, and a connected 8-Step <em>Dhann Yatra</em> Net-Worth dashboard across 10 verified Indian calculators — FY 2025-26 Tax (₹12L 87A rebate + marginal relief), SIP/XIRR, Home Loan Prepay vs SIP (12.5% LTCG), EPF ₹15K EPS cap, PPF, FD (Sec 194A TDS), NPS, Car Loan &amp; FIRE.
+              </p>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+                <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-gold">
+                  Launch Full Dhann App ↗
+                </a>
+                <a href="https://github.com/Diyu04/dhann" target="_blank" rel="noopener" class="btn"
+                   style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);">
+                  Source Code
+                </a>
+                <a href="https://github.com/Diyu04/dhann/releases/latest/download/dhann-v1.0.0.apk" target="_blank" rel="noopener" class="btn"
+                   style="background:rgba(0,0,0,0.22);color:#e2f7ee;border-color:rgba(255,255,255,0.16);">
+                  Android APK
+                </a>
+              </div>
+            </div>
+
+            <!-- LIVE MINI INTERACTIVE SIP SANDBOX -->
+            <div style="border-radius:20px;background:rgba(6,24,18,0.52);border:1px solid rgba(255,255,255,0.16);padding:20px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="font-mono-code" style="font-size:10.5px;color:#f7d87c;letter-spacing:0.06em;">LIVE MICRO-DEMO · DRAG TO TEST</span>
+                <span class="font-mono-code" style="font-size:11px;color:#6ee7b7;">12% p.a. · 10% Step-Up</span>
+              </div>
+
+              <div>
+                <div style="font-size:11px;color:rgba(236,253,245,0.75);">Projected SIP Corpus</div>
+                <div id="mini-sip-corpus" class="tabular" style="font-size:32px;font-weight:800;letter-spacing:-0.02em;color:#fff;margin-top:2px;">
+                  ₹1,30,25,774
+                </div>
+                <div id="mini-sip-meta" class="font-mono-code" style="font-size:11.5px;color:#f7d87c;margin-top:2px;">
+                  Invested ₹57.19 L · Gains ₹73.07 L
+                </div>
+              </div>
+
+              <!-- Live SVG compounding curve -->
+              <svg id="mini-sip-svg" viewBox="0 0 320 76" style="width:100%;height:76px;overflow:visible;">
+                <defs>
+                  <linearGradient id="sipFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f5cf6d" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#f5cf6d" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <path id="mini-sip-area" fill="url(#sipFill)" />
+                <path id="mini-sip-inv" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 4" />
+                <path id="mini-sip-line" fill="none" stroke="#f5cf6d" stroke-width="2.8" stroke-linecap="round" />
+              </svg>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px;">
+                    <span style="color:rgba(255,255,255,0.78);">Monthly SIP</span>
+                    <strong id="mini-sip-amt-lbl" class="font-mono-code" style="color:#f7d87c;">₹15,000</strong>
+                  </div>
+                  <input id="mini-sip-amt" class="mini-slider" type="range" min="2000" max="100000" step="1000" value="15000" aria-label="Monthly SIP demo slider" />
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px;">
+                    <span style="color:rgba(255,255,255,0.78);">Years</span>
+                    <strong id="mini-sip-yrs-lbl" class="font-mono-code" style="color:#f7d87c;">15 yrs</strong>
+                  </div>
+                  <input id="mini-sip-yrs" class="mini-slider" type="range" min="3" max="35" step="1" value="15" aria-label="Duration demo slider" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. FINLENS AI -->
+        <article class="studio-card col-6 reveal project-card" data-cat="fintech ai" style="display:flex;flex-direction:column;">
+          <div class="card-preview" style="background:linear-gradient(135deg,#072c22,#0f4d3b);">
+            <div style="width:100%;max-width:340px;background:rgba(0,0,0,0.38);border:1px solid rgba(110,231,183,0.28);border-radius:14px;padding:12px 14px;color:#ecfdf5;font-size:11.5px;">
+              <div class="font-mono-code" style="color:#6ee7b7;font-size:10.5px;">SELECT category, SUM(amount) FROM upi_txns</div>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:68px;font-size:10.5px;color:#a7f3d0;">Food &amp; UPI</span>
+                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:78%;height:100%;background:#34d399;border-radius:99px;"></div></div>
+                  <span class="font-mono-code" style="font-size:10.5px;">₹18.4K</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:68px;font-size:10.5px;color:#fde68a;">Sub Leaks</span>
+                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:42%;height:100%;background:#f5cf6d;border-radius:99px;"></div></div>
+                  <span class="font-mono-code" style="font-size:10.5px;">₹4.9K</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:68px;font-size:10.5px;color:#fecaca;">Late-Night</span>
+                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:29%;height:100%;background:#fb7185;border-radius:99px;"></div></div>
+                  <span class="font-mono-code" style="font-size:10.5px;">₹3.1K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="tag-pill" style="color:var(--emerald);">Text-to-SQL</span>
+                <span class="tag-pill">100% Client-Side</span>
+                <span class="tag-pill">Gemini AI</span>
+              </div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">FinLens AI: UPI Storyboard &amp; Live SQL Analyst</h3>
+              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                Parses noisy Indian UPI &amp; bank CSVs locally in the browser, flags recurring subscription leaks and late-night spend, and converts plain English into live read-only SQL.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="https://diyu04.github.io/finlens-ai/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
+              <a href="https://github.com/Diyu04/finlens-ai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. DOCPILOT AI -->
+        <article class="studio-card col-6 reveal project-card" data-cat="ai" style="display:flex;flex-direction:column;">
+          <div class="card-preview" style="background:linear-gradient(135deg,#131b3a,#1e2f63);">
+            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.09);border:1px solid rgba(129,140,248,0.35);border-radius:11px;padding:9px 12px;color:#e0e7ff;">
+                <span style="font-size:11.5px;font-weight:600;">Chunk #4 · SLA Escalation Clause</span>
+                <span class="font-mono-code" style="font-size:11px;color:#38bdf8;font-weight:700;">BM25 0.94</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.06);border:1px solid rgba(129,140,248,0.22);border-radius:11px;padding:9px 12px;color:#c7d2fe;">
+                <span style="font-size:11.5px;">Chunk #11 · Refund Window Policy</span>
+                <span class="font-mono-code" style="font-size:11px;color:#a5b4fc;">BM25 0.87</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#93c5fd;padding:0 4px;" class="font-mono-code">
+                <span>✓ 15/15 Eval Suite Passed</span>
+                <span>[cite: p.4 §2]</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="tag-pill" style="color:var(--indigo);">Grounded RAG</span>
+                <span class="tag-pill">Okapi BM25</span>
+                <span class="tag-pill">15-Case Eval</span>
+              </div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">DocPilot AI: Grounded RAG &amp; Eval Copilot</h3>
+              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                Document &amp; meeting intelligence copilot with overlapping sentence-aware chunking, live BM25 score inspection, clickable inline citations, and an automated 15-case eval harness.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="https://diyu04.github.io/docpilot-ai/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
+              <a href="https://github.com/Diyu04/docpilot-ai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. NAMMA BENGALURU PULSE -->
+        <article class="studio-card col-6 reveal project-card" data-cat="data" style="display:flex;flex-direction:column;">
+          <div class="card-preview" style="background:linear-gradient(135deg,#24153d,#3b1d5e);">
+            <svg viewBox="0 0 340 120" style="width:100%;max-width:340px;height:120px;">
+              <path d="M18,70 C72,58 128,42 176,55 C224,68 276,40 322,32" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round" />
+              <path d="M148,14 C156,38 166,68 184,92" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
+              <path d="M18,70 C72,58 128,42 176,55 C224,68 276,40 322,32" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 18" class="animate-dash" />
+              <circle cx="163" cy="52" r="7" fill="#facc15" stroke="#1e1b4b" stroke-width="2.5" />
+              <circle cx="72" cy="57" r="4.5" fill="#e9d5ff" />
+              <circle cx="268" cy="46" r="4.5" fill="#e9d5ff" />
+              <circle cx="155" cy="26" r="4.5" fill="#bbf7d0" />
+              <circle cx="179" cy="84" r="4.5" fill="#bbf7d0" />
+              <text x="178" y="45" fill="#fef08a" font-size="10" font-weight="700" font-family="JetBrains Mono">Majestic · 33.8M rides</text>
+              <text x="18" y="112" fill="#d8b4fe" font-size="10" font-family="JetBrains Mono">83 BMRCL Stations · ₹19,927 Cr BBMP · 80 IISc Wards</text>
+            </svg>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="tag-pill">Deck.gl &amp; Leaflet</span>
+                <span class="tag-pill">BMRCL RTI</span>
+                <span class="tag-pill">BBMP · IISc</span>
+              </div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">Namma Bengaluru Pulse: Metro, Budget &amp; Water</h3>
+              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                Geospatial civic explorer blending 33.8M hourly Namma Metro rides across 83 stations, ₹19,927 Cr BBMP municipal budget allocations, live AQI, and IISc's 80 groundwater-stressed wards.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="https://diyu04.github.io/namma-bengaluru-pulse/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
+              <a href="https://github.com/Diyu04/namma-bengaluru-pulse" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. INDIA SKIES DGCA -->
+        <article class="studio-card col-6 reveal project-card" data-cat="data" style="display:flex;flex-direction:column;">
+          <div class="card-preview" style="background:linear-gradient(135deg,#0c2339,#113b5c);">
+            <svg viewBox="0 0 340 120" style="width:100%;max-width:340px;height:120px;">
+              <path d="M96,26 Q170,12 246,68" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5" class="animate-dash" />
+              <path d="M96,26 Q116,74 168,94" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="6 6" class="animate-dash" />
+              <path d="M168,94 Q212,86 246,68" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 5" class="animate-dash" />
+              <circle cx="96" cy="26" r="5.5" fill="#38bdf8" /><text x="106" y="29" fill="#e0f2fe" font-size="10.5" font-weight="700" font-family="JetBrains Mono">DEL</text>
+              <circle cx="246" cy="68" r="5.5" fill="#34d399" /><text x="256" y="71" fill="#d1fae5" font-size="10.5" font-weight="700" font-family="JetBrains Mono">BOM</text>
+              <circle cx="168" cy="94" r="6.5" fill="#fbbf24" /><text x="179" y="98" fill="#fef3c7" font-size="10.5" font-weight="700" font-family="JetBrains Mono">BLR ▲</text>
+              <text x="18" y="114" fill="#93c5fd" font-size="10" font-family="JetBrains Mono">142 Months DGCA · 50 Airports · 220 Corridors</text>
+            </svg>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="tag-pill" style="color:var(--cyan);">142 Months DGCA</span>
+                <span class="tag-pill">Apache ECharts</span>
+                <span class="tag-pill">Route Radar</span>
+              </div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">India Skies: 12-Year DGCA Aviation Explorer</h3>
+              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                Interactive 50-airport and 220-corridor route radar analyzing 2015–2026 official DGCA passenger traffic, airline load factors, HHI concentration, and Bengaluru's surge past Mumbai CSMIA.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="https://diyu04.github.io/india-skies-dgca/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
+              <a href="https://github.com/Diyu04/india-skies-dgca" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. INDIA MACRO & UPI PULSE -->
+        <article class="studio-card col-6 reveal project-card" data-cat="data fintech" style="display:flex;flex-direction:column;">
+          <div class="card-preview" style="background:linear-gradient(135deg,#082b2e,#0f4d52);">
+            <svg viewBox="0 0 340 120" style="width:100%;max-width:340px;height:120px;">
+              <defs>
+                <linearGradient id="upiGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M16,96 L60,94 L105,89 L150,76 L195,58 L240,38 L285,24 L322,16 L322,96 Z" fill="url(#upiGrad)" />
+              <path d="M16,96 L60,94 L105,89 L150,76 L195,58 L240,38 L285,24 L322,16" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
+              <circle cx="322" cy="16" r="5" fill="#f5cf6d" />
+              <text x="16" y="28" fill="#ccfbf1" font-size="11.5" font-weight="700" font-family="JetBrains Mono">NPCI UPI · 128 Months</text>
+              <text x="16" y="45" fill="#5eead4" font-size="10" font-family="JetBrains Mono">36 States · 780 Districts · RBI + World Bank</text>
+              <text x="16" y="114" fill="#99f6e4" font-size="10" font-family="JetBrains Mono">2016 ─────────────────────────→ 2026</text>
+            </svg>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="tag-pill">NPCI · RBI · World Bank</span>
+                <span class="tag-pill">GeoJSON</span>
+                <span class="tag-pill">14/14 Tests</span>
+              </div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">India Macro &amp; UPI Pulse (2016–2026)</h3>
+              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                Pairs 128 consecutive months of official NPCI UPI payment statistics (P2P vs P2M merchant takeover, ticket compression, top apps &amp; banks) with World Bank GDP/CPI and RBI rates.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="https://diyu04.github.io/india-macro-upi/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
+              <a href="https://github.com/Diyu04/india-macro-upi" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. TRY THIS REPO -->
+        <article class="studio-card col-6 reveal project-card" data-cat="dev ai" style="display:flex;flex-direction:column;">
+          <div class="card-preview" style="background:linear-gradient(135deg,#33180c,#592512);">
+            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;color:#ffedd5;">
+              <div class="font-mono-code" style="font-size:10.5px;color:#fdba74;">BENCHMARK · 10M UPI ROWS AGGREGATION</div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;" class="font-mono-code">
+                  <span>DuckDB 2.0</span><strong style="color:#4ade80;">35.7 ms (325× faster)</strong>
+                </div>
+                <div style="height:8px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                  <div style="width:8%;height:100%;background:#4ade80;border-radius:99px;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;" class="font-mono-code">
+                  <span>SQLite Baseline</span><span style="color:#fca5a5;">11,600 ms</span>
+                </div>
+                <div style="height:8px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                  <div style="width:94%;height:100%;background:#fb7185;border-radius:99px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="tag-pill" style="color:var(--vermilion);">Benchmarks</span>
+                <span class="tag-pill">DuckDB 2.0 · Polars</span>
+                <span class="tag-pill">Hono · Arrow</span>
+              </div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">Try This Repo: 5-Min OSS Guides &amp; Recipes</h3>
+              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                Interactive engineering guides with verified local benchmarks: 10M UPI rows in 35.7ms with DuckDB 2.0, Zero-Copy Apache Arrow across Pydantic + Polars, and zero-cloud MarkItDown RAG.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <a href="https://diyu04.github.io/try-this-repo/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read Guides ↗</a>
+              <a href="https://github.com/Diyu04/try-this-repo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OPEN-SOURCE CONTRIBUTIONS -->
+    <section id="oss" class="reveal" style="padding-top:68px;">
+      <div style="margin-bottom:20px;">
+        <span class="font-mono-code" style="font-size:11.5px;font-weight:600;color:var(--emerald);text-transform:uppercase;letter-spacing:0.1em;">Upstream Engineering</span>
+        <h2 style="margin:4px 0 0;font-size:clamp(1.6rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.025em;">
+          Open-Source Pull Requests
+        </h2>
+      </div>
+
+      <div class="bento-grid">
+        <a href="https://github.com/strawberry-graphql/strawberry/pull/4948" target="_blank" rel="noopener" class="studio-card col-4" style="padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--emerald);">PR #4948</span>
+              <span class="tag-pill">Python · GraphQL</span>
+            </div>
+            <h3 style="margin:0;font-size:16px;font-weight:800;">strawberry-graphql/strawberry</h3>
+            <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-muted);">
+              Convert directive input objects cleanly when <code>info</code> is requested in directive resolvers + regression tests.
+            </p>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Inspect Pull Request ↗</span>
+        </a>
+
+        <a href="https://github.com/vitejs/vite-plugin-react/pull/1684" target="_blank" rel="noopener" class="studio-card col-4" style="padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--gold);">PR #1684</span>
+              <span class="tag-pill">TypeScript · Vite</span>
+            </div>
+            <h3 style="margin:0;font-size:16px;font-weight:800;">vitejs/vite-plugin-react</h3>
+            <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-muted);">
+              Validate server action export names during Vite dev mode to maintain strict dev/prod parity.
+            </p>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Inspect Pull Request ↗</span>
+        </a>
+
+        <a href="https://github.com/dotansimha/graphql-code-generator/pull/11183" target="_blank" rel="noopener" class="studio-card col-4" style="padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--indigo);">PR #11183</span>
+              <span class="tag-pill">TypeScript · AST</span>
+            </div>
+            <h3 style="margin:0;font-size:16px;font-weight:800;">graphql-code-generator</h3>
+            <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-muted);">
+              Preserve fragment type merging accurately when combining GraphQL selection sets.
+            </p>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Inspect Pull Request ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TECH STACK MARQUEE + EDUCATION -->
+    <section id="stack" class="reveal" style="padding-top:68px;display:flex;flex-direction:column;gap:24px;">
+      <div>
+        <span class="font-mono-code" style="font-size:11.5px;font-weight:600;color:var(--vermilion);text-transform:uppercase;letter-spacing:0.1em;">Toolbox &amp; Credentials</span>
+        <h2 style="margin:4px 0 0;font-size:clamp(1.6rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.025em;">
+          Stack &amp; Background
+        </h2>
+      </div>
+
+      <!-- Kinetic Marquee -->
+      <div style="overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);padding:6px 0;">
+        <div class="marquee-track">
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">React 19</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">TypeScript</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Vite</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Python</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">SQL &amp; DuckDB 2.0</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Polars</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Grounded RAG &amp; BM25</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Apache ECharts &amp; Deck.gl</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Playwright &amp; Vitest</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Node.js &amp; Hono</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">PostgreSQL &amp; MongoDB</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">GitHub Actions CI/CD</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">React 19</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">TypeScript</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Vite</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Python</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">SQL &amp; DuckDB 2.0</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Polars</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Grounded RAG &amp; BM25</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Apache ECharts &amp; Deck.gl</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Playwright &amp; Vitest</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Node.js &amp; Hono</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">PostgreSQL &amp; MongoDB</span>
+          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">GitHub Actions CI/CD</span>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="studio-card col-6" style="padding:22px;">
+          <span class="font-mono-code" style="font-size:11px;color:var(--emerald);font-weight:700;">2021 – 2025 · EDUCATION</span>
+          <h3 style="margin:6px 0 4px;font-size:18px;font-weight:800;">B.E. Computer Science &amp; Engineering</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Chitkara University, Rajpura, Punjab · <strong style="color:var(--ink);">8.66 / 10 CGPA</strong></p>
+          <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-muted);">CBSE Distinction: Class X — <strong>95.8%</strong> · Class XII — <strong>93.2%</strong> (Dyal Singh Public School)</p>
+        </div>
+
+        <div class="studio-card col-6" style="padding:22px;">
+          <span class="font-mono-code" style="font-size:11px;color:var(--gold);font-weight:700;">PROBLEM SOLVING</span>
+          <h3 style="margin:6px 0 4px;font-size:18px;font-weight:800;">524+ LeetCode Problems · 5★ HackerRank</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Strong foundations in Trees, Graphs, Dynamic Programming, OOPS, DBMS &amp; automated QA pipelines.</p>
+          <div style="margin-top:10px;">
+            <a href="https://leetcode.com/u/CodingDiva/" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:700;color:var(--emerald);text-decoration:none;">View CodingDiva Profile ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT CTA FOOTER -->
+    <section id="connect" class="reveal" style="padding-top:68px;">
+      <div class="studio-card" style="padding:34px 28px;text-align:center;background:linear-gradient(135deg,var(--bg-elev),var(--bg-soft));">
+        <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:0.1em;">Let's Build Together</span>
+        <h2 style="margin:10px auto 12px;max-width:600px;font-size:clamp(1.85rem,4vw,2.75rem);font-weight:800;line-height:1.1;letter-spacing:-0.025em;">
+          Looking for a builder who ships <span class="font-serif-display" style="font-style:italic;font-weight:400;color:var(--emerald);">real, tested</span> products?
+        </h2>
+        <p style="margin:0 auto 22px;max-width:520px;font-size:14.5px;color:var(--ink-muted);">
+          Immediate joiner in Bengaluru for Software Engineering, Applied AI, QA/Automation &amp; Data Systems roles.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="copy-email" type="button" class="btn btn-primary">
+            Copy diyabajaj04@gmail.com
+          </button>
+          <a href="https://www.linkedin.com/in/diyabajaj-in/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href="https://github.com/Diyu04" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+          <a href="mailto:diyabajaj04@gmail.com" class="btn btn-ghost">Send Email ↗</a>
+        </div>
+      </div>
+
+      <footer style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--ink-muted);">
+        <span>© 2026 Diya Bajaj · Built with zero bloat in Bengaluru</span>
+        <span class="font-mono-code">7 Live Apps · All Open Source</span>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast">Copied diyabajaj04@gmail.com to clipboard!</div>
+
+  <script>
+    // 1. Theme toggle (persisted)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('diya_portfolio_theme');
+    if (savedTheme === 'dark') {
+      root.classList.add('dark');
+      themeBtn.textContent = '☀';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀' : '☾';
+      localStorage.setItem('diya_portfolio_theme', isDark ? 'dark' : 'light');
+    });
+
+    // 2. Live Bengaluru IST Clock
+    const clockEl = document.getElementById('blr-clock');
+    function updateClock() {
+      try {
+        const now = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        clockEl.textContent = `BLR ${now} IST`;
+      } catch {}
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // 3. Pointer spotlight on every studio card
+    document.querySelectorAll('.studio-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // 4. Scroll-reveal animations
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // 5. Category filter chips
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.project-card');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        cards.forEach((card) => {
+          const cats = (card.dataset.cat || '').split(' ');
+          const show = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('hidden-card', !show);
+        });
+      });
+    });
+
+    // 6. Live Mini SIP Interactive Sandbox inside Dhann card!
+    const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    function compactINR(v) {
+      if (v >= 1e7) return `₹${(v / 1e7).toFixed(2)} Cr`;
+      if (v >= 1e5) return `₹${(v / 1e5).toFixed(2)} L`;
+      return inrFmt.format(Math.round(v));
+    }
+
+    const amtInput = document.getElementById('mini-sip-amt');
+    const yrsInput = document.getElementById('mini-sip-yrs');
+    const corpusEl = document.getElementById('mini-sip-corpus');
+    const metaEl = document.getElementById('mini-sip-meta');
+    const amtLbl = document.getElementById('mini-sip-amt-lbl');
+    const yrsLbl = document.getElementById('mini-sip-yrs-lbl');
+    const linePath = document.getElementById('mini-sip-line');
+    const invPath = document.getElementById('mini-sip-inv');
+    const areaPath = document.getElementById('mini-sip-area');
+
+    function renderMiniSIP() {
+      const pmt = Number(amtInput.value);
+      const yrs = Number(yrsInput.value);
+      const r = 0.12 / 12;
+      const annualGrowth = Math.pow(1 + r, 12);
+      const sipFactor = ((annualGrowth - 1) / r) * (1 + r);
+
+      let val = 0, inv = 0, cur = pmt;
+      const ptsVal = [0], ptsInv = [0];
+      for (let y = 1; y <= yrs; y++) {
+        val = val * annualGrowth + cur * sipFactor;
+        inv += cur * 12;
+        ptsVal.push(val);
+        ptsInv.push(inv);
+        cur *= 1.1; // 10% annual step-up
+      }
+
+      amtLbl.textContent = inrFmt.format(pmt);
+      yrsLbl.textContent = `${yrs} yrs`;
+      corpusEl.textContent = inrFmt.format(Math.round(val));
+      metaEl.textContent = `Invested ${compactINR(inv)} · Gains ${compactINR(val - inv)}`;
+
+      const W = 320, H = 72, maxV = Math.max(1, val * 1.05);
+      const toXY = (arr) =>
+        arr.map((v, i) => `${i === 0 ? 'M' : 'L'}${((i / yrs) * W).toFixed(1)},${(H - (v / maxV) * (H - 6)).toFixed(1)}`).join(' ');
+
+      const dVal = toXY(ptsVal);
+      linePath.setAttribute('d', dVal);
+      invPath.setAttribute('d', toXY(ptsInv));
+      areaPath.setAttribute('d', `${dVal} L${W},${H} L0,${H} Z`);
+    }
+    amtInput.addEventListener('input', renderMiniSIP);
+    yrsInput.addEventListener('input', renderMiniSIP);
+    renderMiniSIP();
+
+    // 7. Copy email toast
+    const toast = document.getElementById('toast');
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('diyabajaj04@gmail.com');
+      } catch {}
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    });
+  </script>
 </body>
 </html>
