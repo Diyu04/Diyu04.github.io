@@ -3,85 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diya Bajaj — Software &amp; AI Engineer · Bengaluru</title>
+  <title>Diya Bajaj — Software &amp; AI Builder</title>
   <meta
     name="description"
-    content="Portfolio of Diya Bajaj — Software & AI Engineer in Bengaluru building fast offline-first FinTech PWAs (Dhann), grounded RAG copilots, and interactive Indian open-data explorers."
+    content="Diya Bajaj — Bengaluru Software & AI Engineer. 7 live zero-login apps across Applied AI, Indian FinTech & Open Data."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #f6f2e9;
-      --bg-elev: #ffffff;
-      --bg-soft: #ede6d7;
-      --ink: #121714;
-      --ink-muted: #56605a;
-      --border: #dfd6c3;
-      --emerald: #0f513d;
-      --emerald-bright: #197357;
-      --gold: #c68f22;
-      --vermilion: #d94e28;
-      --indigo: #4338ca;
-      --cyan: #0891b2;
-      --shadow: 0 12px 36px -14px rgba(18, 23, 20, 0.12);
-      --shadow-lg: 0 24px 60px -20px rgba(15, 81, 61, 0.22);
-      --grid-dot: rgba(18, 23, 20, 0.08);
+      --bg: #f8f9fc;
+      --surface: #ffffff;
+      --surface-soft: #eef1f8;
+      --ink: #0c0f1d;
+      --ink-muted: #5a627a;
+      --border: #e1e6f2;
+      --cobalt: #2563eb;
+      --violet: #7c3aed;
+      --coral: #ff4d5a;
+      --cyan: #06b6d4;
+      --shadow: 0 14px 36px -16px rgba(15, 23, 56, 0.14);
+      --shadow-hover: 0 28px 60px -20px rgba(37, 99, 235, 0.25);
     }
 
     .dark {
-      --bg: #0c1210;
-      --bg-elev: #131d19;
-      --bg-soft: #1a2822;
-      --ink: #f4f0e6;
-      --ink-muted: #98aba1;
-      --border: #243830;
-      --emerald: #34d399;
-      --emerald-bright: #6ee7b7;
-      --gold: #f0c257;
-      --vermilion: #fb714c;
-      --indigo: #818cf8;
+      --bg: #070811;
+      --surface: #101322;
+      --surface-soft: #171b30;
+      --ink: #f4f6ff;
+      --ink-muted: #939db8;
+      --border: #232946;
+      --cobalt: #60a5fa;
+      --violet: #a78bfa;
+      --coral: #ff6b78;
       --cyan: #22d3ee;
-      --shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 28px 65px -20px rgba(0, 0, 0, 0.72);
-      --grid-dot: rgba(244, 240, 230, 0.07);
+      --shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.65);
+      --shadow-hover: 0 30px 70px -20px rgba(96, 165, 250, 0.28);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      transition: background-color 220ms ease, color 220ms ease;
+      transition: background-color 240ms ease, color 240ms ease;
     }
 
-    /* Subtle architectural dot grid backdrop */
-    .bg-grid {
-      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 26px 26px;
+    .font-display {
+      font-family: 'Syne', 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
     }
 
-    .font-serif-display {
-      font-family: 'Instrument Serif', Georgia, serif;
-      letter-spacing: -0.02em;
-    }
-
-    .font-mono-code {
+    .font-mono {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Floating glass nav */
+    /* Interactive Hero Particle Canvas */
+    #hero-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.72;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Floating Nav */
     .nav-wrap {
       position: sticky;
       top: 14px;
@@ -92,139 +97,126 @@
       pointer-events: none;
     }
 
-    .nav-pill {
+    .nav-bar {
       pointer-events: auto;
+      width: 100%;
+      max-width: 1120px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      width: 100%;
-      max-width: 1120px;
+      gap: 12px;
       padding: 9px 14px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
+    .nav-links { display: none; }
+    .clock-pill { display: none; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; align-items: center; gap: 24px; }
+      .clock-pill { display: inline-flex; }
     }
 
-    /* Ambient floating orbs */
-    .orb {
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(72px);
-      pointer-events: none;
-      opacity: 0.32;
-      animation: drift 16s ease-in-out infinite alternate;
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 160ms ease;
     }
-    .dark .orb { opacity: 0.2; }
+    .nav-links a:hover { color: var(--cobalt); }
 
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, -22px) scale(1.08); }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.7); opacity: 0.35; }
+    /* Animated gradient word */
+    .gradient-word {
+      background: linear-gradient(120deg, var(--cobalt), var(--violet), var(--coral), var(--cobalt));
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: hueSlide 7s ease-in-out infinite;
     }
 
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes hueSlide {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
 
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
+    /* Rotating hero phrase */
+    .word-slot {
+      display: inline-block;
+      min-width: 240px;
+      transition: opacity 280ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-
-    .animate-dash { animation: dashFlow 2.6s linear infinite; }
-    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
-
-    .pulse-ring {
-      position: relative;
-      display: inline-flex;
-      width: 9px;
-      height: 9px;
-    }
-    .pulse-ring::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: #10b981;
-      animation: pulseDot 2s ease-out infinite;
-    }
-    .pulse-ring::after {
-      content: "";
-      position: relative;
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: #10b981;
-    }
-
-    /* Scroll reveal */
-    .reveal {
+    .word-slot.out {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
+      transform: translateY(10px);
     }
 
-    /* Interactive Cards with pointer spotlight */
-    .studio-card {
+    /* Pulse status */
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #10b981;
+      position: relative;
+      display: inline-block;
+    }
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid #10b981;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* 3D Tilt + Spotlight Card */
+    .tilt-card {
       position: relative;
       border-radius: 24px;
-      background: var(--bg-elev);
+      background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       overflow: hidden;
-      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 240ms ease,
-                  box-shadow 240ms ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 260ms ease,
+                  border-color 220ms ease;
     }
-    .studio-card:hover {
-      transform: translateY(-5px);
-      border-color: color-mix(in srgb, var(--emerald) 55%, var(--border));
-      box-shadow: var(--shadow-lg);
+    .tilt-card:hover {
+      border-color: color-mix(in srgb, var(--cobalt) 55%, var(--border));
+      box-shadow: var(--shadow-hover);
     }
-    .studio-card::after {
+    .tilt-card::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 260ms ease;
+      transition: opacity 250ms ease;
       background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 30%),
-        color-mix(in srgb, var(--gold) 14%, transparent),
+        380px circle at var(--mx, 50%) var(--my, 30%),
+        color-mix(in srgb, var(--cobalt) 16%, transparent),
         transparent 62%
       );
+      z-index: 2;
     }
-    .studio-card:hover::after { opacity: 1; }
+    .tilt-card:hover::before { opacity: 1; }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 11px 18px;
       border-radius: 14px;
       font-size: 13.5px;
@@ -232,132 +224,66 @@
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 140ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
       white-space: nowrap;
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: var(--emerald);
-      color: #ffffff;
-      box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--emerald) 65%, transparent);
-    }
-    .dark .btn-primary { color: #072219; }
-    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.96); }
 
-    .btn-gold {
-      background: #f0c257;
-      color: #14221b;
-      box-shadow: 0 8px 22px -8px rgba(240, 194, 87, 0.55);
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #6d28d9);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -10px rgba(37, 99, 235, 0.65);
     }
-    .btn-gold:hover { transform: translateY(-1px); background: #f6d174; }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #ff4d5a, #f97316);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -10px rgba(255, 77, 90, 0.55);
+    }
 
     .btn-ghost {
-      background: var(--bg-elev);
+      background: var(--surface);
       color: var(--ink);
       border-color: var(--border);
     }
-    .btn-ghost:hover { border-color: var(--emerald); color: var(--emerald); }
-
+    .btn-ghost:hover { border-color: var(--cobalt); color: var(--cobalt); }
     .btn-sm { padding: 8px 14px; font-size: 12.5px; border-radius: 11px; }
 
     /* Filter chips */
-    .filter-chip {
+    .chip {
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
       border: 1px solid var(--border);
-      background: var(--bg-elev);
+      background: var(--surface);
       color: var(--ink-muted);
       cursor: pointer;
-      transition: all 160ms ease;
+      transition: all 180ms ease;
     }
-    .filter-chip:hover { color: var(--ink); border-color: var(--ink-muted); }
-    .filter-chip.active {
+    .chip:hover { color: var(--ink); border-color: var(--cobalt); }
+    .chip.active {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
     }
 
-    /* Mini live SIP slider inside Dhann flagship card */
-    input[type='range'].mini-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      outline: none;
-      cursor: pointer;
+    /* Scroll reveal with spring */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    input[type='range'].mini-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: #f5cf6d;
-      border: 3px solid #0b3a2c;
-      box-shadow: 0 0 0 3px rgba(245, 207, 109, 0.35);
-      transition: transform 100ms ease;
-    }
-    input[type='range'].mini-slider::-webkit-slider-thumb:hover { transform: scale(1.16); }
-
-    /* Marquee */
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      gap: 12px;
-      animation: marquee 34s linear infinite;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-
-    /* Responsive grids */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .col-12 { grid-column: span 12 / span 12; }
-    .col-6 { grid-column: span 12 / span 12; }
-    .col-4 { grid-column: span 12 / span 12; }
-    .col-3 { grid-column: span 6 / span 6; }
-
-    @media (min-width: 768px) {
-      .col-6 { grid-column: span 6 / span 6; }
-      .col-4 { grid-column: span 4 / span 4; }
-      .col-3 { grid-column: span 3 / span 3; }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .nav-links { display: none; }
-    .clock-pill { display: none; }
-    @media (min-width: 768px) {
-      .nav-links { display: flex; align-items: center; gap: 22px; }
-      .clock-pill { display: inline-block; }
-    }
-
-    .hero-split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-    @media (min-width: 960px) {
-      .hero-split { grid-template-columns: 1.35fr 0.9fr; }
-    }
-
-    .flagship-split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    @media (min-width: 900px) {
-      .flagship-split { grid-template-columns: 1.15fr 1fr; }
-    }
-
-    .card-preview {
-      height: 158px;
+    /* Card Stage animations */
+    .stage {
+      height: 172px;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
@@ -367,22 +293,123 @@
       padding: 16px;
     }
 
-    .tag-pill {
+    @keyframes scanBeam {
+      0% { transform: translateY(-70px); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(85px); opacity: 0; }
+    }
+    .scan-beam {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, transparent);
+      box-shadow: 0 0 14px #38bdf8;
+      animation: scanBeam 2.8s ease-in-out infinite;
+    }
+
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .cursor-blink { animation: blink 1s step-end infinite; }
+
+    @keyframes barPulse {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.86); }
+    }
+    .bar-breathe {
+      transform-origin: left center;
+      animation: barPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes raceSlow {
+      0% { width: 6%; }
+      85% { width: 95%; }
+      100% { width: 95%; }
+    }
+    @keyframes raceFast {
+      0% { width: 2%; }
+      12% { width: 9%; }
+      100% { width: 9%; }
+    }
+    .race-slow { animation: raceSlow 3.8s ease-out infinite; }
+    .race-fast { animation: raceFast 3.8s ease-out infinite; }
+
+    @keyframes radarSpin {
+      to { transform: rotate(360deg); }
+    }
+    .radar-sweep {
+      transform-origin: 170px 60px;
+      animation: radarSpin 6s linear infinite;
+    }
+
+    @keyframes marqueeL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes marqueeR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+    .marquee-l { display: flex; width: max-content; gap: 10px; animation: marqueeL 28s linear infinite; }
+    .marquee-r { display: flex; width: max-content; gap: 10px; animation: marqueeR 32s linear infinite; }
+    .marquee-l:hover, .marquee-r:hover { animation-play-state: paused; }
+
+    /* Mini SIP slider */
+    input[type='range'].micro-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type='range'].micro-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3);
+      transition: transform 120ms ease;
+    }
+    input[type='range'].micro-range::-webkit-slider-thumb:hover { transform: scale(1.18); }
+
+    /* Grids */
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .c-12 { grid-column: span 12 / span 12; }
+    .c-6 { grid-column: span 12 / span 12; }
+    .c-4 { grid-column: span 12 / span 12; }
+    .c-3 { grid-column: span 6 / span 6; }
+
+    @media (min-width: 768px) {
+      .c-6 { grid-column: span 6 / span 6; }
+      .c-4 { grid-column: span 4 / span 4; }
+      .c-3 { grid-column: span 3 / span 3; }
+    }
+
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 880px) {
+      .flagship-grid { grid-template-columns: 1.05fr 1fr; }
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--bg-soft);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-soft);
       color: var(--ink-muted);
       border: 1px solid var(--border);
     }
 
     .hidden-card { display: none !important; }
 
-    /* Toast */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -390,12 +417,11 @@
       z-index: 80;
       padding: 11px 18px;
       border-radius: 14px;
-      background: #0f513d;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
       color: #fff;
       font-size: 13px;
       font-weight: 700;
-      border: 1px solid rgba(245, 207, 109, 0.45);
-      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 40px -10px rgba(37, 99, 235, 0.55);
       transform: translateY(16px);
       opacity: 0;
       pointer-events: none;
@@ -404,204 +430,184 @@
     #toast.show { transform: translateY(0); opacity: 1; }
   </style>
 </head>
-<body class="bg-grid">
-  <!-- Ambient Background Orbs -->
-  <div style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;">
-    <div class="orb" style="width:420px;height:420px;top:-110px;left:-90px;background:#197357;"></div>
-    <div class="orb" style="width:360px;height:360px;top:90px;right:-100px;background:#e5b94e;animation-delay:-5s;"></div>
-    <div class="orb" style="width:320px;height:320px;bottom:-120px;left:35%;background:#d94e28;animation-delay:-9s;"></div>
-  </div>
+<body>
+  <canvas id="hero-canvas"></canvas>
 
   <!-- Floating Glass Navbar -->
   <div class="nav-wrap">
-    <nav class="nav-pill">
+    <nav class="nav-bar">
       <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);">
-        <span style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#0f513d,#1c7a5d);color:#f5cf6d;display:grid;place-items:center;font-weight:800;font-size:14px;">DB</span>
-        <span style="font-weight:800;font-size:14.5px;letter-spacing:-0.01em;">Diya Bajaj</span>
+        <span style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed,#ff4d5a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13.5px;">DB</span>
+        <span class="font-display" style="font-weight:800;font-size:15.5px;">Diya Bajaj</span>
       </a>
 
       <div class="nav-links">
-        <a href="#work" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Live Apps</a>
-        <a href="#oss" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Open Source</a>
-        <a href="#stack" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Stack &amp; Bio</a>
-        <a href="#connect" style="text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-muted);">Contact</a>
+        <a href="#work">Apps</a>
+        <a href="#oss">Open Source</a>
+        <a href="#stack">Stack</a>
+        <a href="#connect">Contact</a>
       </div>
 
       <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-        <span id="blr-clock" class="font-mono-code clock-pill" style="font-size:11.5px;color:var(--ink-muted);padding:5px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);white-space:nowrap;"></span>
-        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
-          style="width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px;">
+        <span id="blr-clock" class="font-mono clock-pill" style="font-size:11px;color:var(--ink-muted);padding:5px 10px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--border);white-space:nowrap;"></span>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme"
+          style="width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:var(--surface-soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px;">
           ☾
         </button>
         <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-          Try Dhann ↗
+          Dhann ↗
         </a>
       </div>
     </nav>
   </div>
 
-  <main id="top" class="container" style="padding-top:46px;padding-bottom:84px;">
-    <!-- HERO -->
-    <section class="hero-split" style="padding:18px 0 42px;">
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        <div style="display:inline-flex;align-items:center;gap:9px;align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);box-shadow:var(--shadow);">
-          <span class="pulse-ring"></span>
-          <span>Bengaluru, India · Open to Full-Time SWE &amp; AI Roles</span>
-        </div>
-
-        <h1 style="margin:0;font-size:clamp(2.55rem, 6vw, 4.35rem);line-height:1.03;font-weight:800;letter-spacing:-0.03em;">
-          Building <span class="font-serif-display" style="font-style:italic;font-weight:400;color:var(--emerald);">fast, clickable</span><br />
-          AI &amp; Indian FinTech software.
-        </h1>
-
-        <p style="margin:0;font-size:16.5px;line-height:1.65;color:var(--ink-muted);max-width:560px;">
-          I'm <strong style="color:var(--ink);">Diya Bajaj</strong> — CS Engineering grad (<strong style="color:var(--ink);">8.66 CGPA</strong>) turning messy real-world Indian datasets, personal finance math, and RAG workflows into sub-second browser apps anyone can test with one click.
-        </p>
-
-        <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
-          <a href="#work" class="btn btn-primary">Explore 7 Live Apps ↓</a>
-          <a href="https://github.com/Diyu04" target="_blank" rel="noopener" class="btn btn-ghost">GitHub @Diyu04 ↗</a>
-          <a href="https://www.linkedin.com/in/diyabajaj-in/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
-          <a href="https://leetcode.com/u/CodingDiva/" target="_blank" rel="noopener" class="btn btn-ghost">LeetCode 524+ ↗</a>
-        </div>
+  <main id="top" class="container" style="padding-top:52px;padding-bottom:84px;">
+    <!-- PUNCHY KINETIC HERO -->
+    <section style="text-align:center;max-width:860px;margin:0 auto;padding:18px 0 42px;display:flex;flex-direction:column;align-items:center;gap:18px;">
+      <div style="display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink-muted);box-shadow:var(--shadow);">
+        <span class="live-dot"></span>
+        <span>Bengaluru · Immediate Joiner · SWE &amp; AI</span>
       </div>
 
-      <!-- Interactive Right Studio Snapshot -->
-      <div class="studio-card" style="padding:22px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="font-mono-code" style="font-size:11px;font-weight:600;color:var(--emerald);text-transform:uppercase;letter-spacing:0.08em;">● Builder Telemetry</span>
-          <span class="font-mono-code" style="font-size:11px;color:var(--ink-muted);">v2026 · Zero-Login Demos</span>
-        </div>
+      <h1 class="font-display" style="margin:0;font-size:clamp(2.6rem, 6.8vw, 4.9rem);line-height:1.02;font-weight:800;">
+        I ship fast<br />
+        <span id="rotating-word" class="gradient-word word-slot">FinTech PWAs.</span>
+      </h1>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
-            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--ink);" data-count="7">7</div>
-            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">Live Production Apps</div>
-          </div>
-          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
-            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--emerald);" data-count="524" data-suffix="+">524+</div>
-            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">LeetCode DSA Solved</div>
-          </div>
-          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
-            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--gold);">8.66</div>
-            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">B.E. CSE CGPA / 10</div>
-          </div>
-          <div style="padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);">
-            <div class="font-mono-code" style="font-size:26px;font-weight:800;color:var(--vermilion);" data-count="3">3</div>
-            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">Active High-★ OSS PRs</div>
-          </div>
-        </div>
+      <p style="margin:0;font-size:16.5px;color:var(--ink-muted);max-width:540px;">
+        <strong style="color:var(--ink);">Diya Bajaj</strong> · B.E. CSE (8.66 CGPA) · 7 live zero-login apps across Applied AI, Indian Finance &amp; Open Data.
+      </p>
 
-        <div style="padding:13px 15px;border-radius:15px;background:linear-gradient(135deg,#0d3f30,#16634b);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:#f5cf6d;font-weight:700;">Latest Release</div>
-            <div style="font-size:14px;font-weight:800;margin-top:2px;">Dhann (धन्न) v2.0 — 115KB PWA</div>
-            <div style="font-size:11.5px;color:rgba(255,255,255,0.8);">87× smaller than Flutter Web · 120fps sliders</div>
-          </div>
-          <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Open ↗</a>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:6px;">
+        <a href="#work" class="btn btn-primary">Explore 7 Live Apps ↓</a>
+        <a href="https://github.com/Diyu04" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/diyabajaj-in/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="https://leetcode.com/u/CodingDiva/" target="_blank" rel="noopener" class="btn btn-ghost">LeetCode 524+ ↗</a>
+      </div>
+
+      <!-- Compact Animated Counter Strip -->
+      <div class="grid-12" style="width:100%;max-width:740px;margin-top:14px;">
+        <div class="tilt-card c-3" style="padding:14px 12px;text-align:center;">
+          <div class="font-mono" style="font-size:25px;font-weight:800;color:var(--cobalt);" data-target="7">0</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);font-weight:600;margin-top:2px;">Live Apps</div>
+        </div>
+        <div class="tilt-card c-3" style="padding:14px 12px;text-align:center;">
+          <div class="font-mono" style="font-size:25px;font-weight:800;color:var(--violet);" data-target="524" data-suffix="+">0</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);font-weight:600;margin-top:2px;">LeetCode DSA</div>
+        </div>
+        <div class="tilt-card c-3" style="padding:14px 12px;text-align:center;">
+          <div class="font-mono" style="font-size:25px;font-weight:800;color:var(--coral);" data-target="8.66" data-decimals="2">0</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);font-weight:600;margin-top:2px;">CSE CGPA</div>
+        </div>
+        <div class="tilt-card c-3" style="padding:14px 12px;text-align:center;">
+          <div class="font-mono" style="font-size:25px;font-weight:800;color:var(--cyan);" data-target="3">0</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);font-weight:600;margin-top:2px;">Active OSS PRs</div>
         </div>
       </div>
     </section>
 
-    <!-- LIVE APPS & INTERACTIVE SHOWCASE -->
-    <section id="work" style="padding-top:26px;">
-      <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;">
-        <div>
-          <span class="font-mono-code" style="font-size:11.5px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;">Shipped Products</span>
-          <h2 style="margin:4px 0 0;font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-0.025em;">
-            Live Interactive Systems
-          </h2>
-        </div>
+    <!-- LIVE APPS -->
+    <section id="work" style="padding-top:16px;">
+      <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;">
+        <h2 class="font-display" style="margin:0;font-size:clamp(1.65rem,3.4vw,2.35rem);font-weight:800;">
+          Live Playground
+        </h2>
 
-        <div id="filters" style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="filter-chip active" data-filter="all">All (7)</button>
-          <button class="filter-chip" data-filter="fintech">FinTech</button>
-          <button class="filter-chip" data-filter="ai">Applied AI</button>
-          <button class="filter-chip" data-filter="data">Open Data</button>
-          <button class="filter-chip" data-filter="dev">Dev &amp; Benchmarks</button>
+        <div id="filters" style="display:flex;flex-wrap:wrap;gap:7px;">
+          <button class="chip active" data-filter="all">All (7)</button>
+          <button class="chip" data-filter="fintech">FinTech</button>
+          <button class="chip" data-filter="ai">AI</button>
+          <button class="chip" data-filter="data">Open Data</button>
+          <button class="chip" data-filter="dev">Benchmarks</button>
         </div>
       </div>
 
-      <div class="bento-grid">
-        <!-- 1. FLAGSHIP: DHANN (WITH LIVE WORKING MINI SIP DEMO!) -->
-        <article class="studio-card col-12 reveal project-card" data-cat="fintech"
-          style="background:linear-gradient(128deg,#0a3629 0%,#125440 52%,#1c6d52 84%,#8d671d 145%);border-color:rgba(245,207,109,0.38);color:#fff;padding:28px;">
-          <div class="flagship-split">
-            <div style="display:flex;flex-direction:column;gap:14px;">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <span style="padding:4px 11px;border-radius:999px;background:rgba(245,207,109,0.18);border:1px solid rgba(245,207,109,0.45);color:#f7d87c;font-size:11px;font-weight:800;">
-                  ★ FLAGSHIP RELEASE · 115 KB OFFLINE PWA
+      <div class="grid-12">
+        <!-- 1. DHANN FLAGSHIP (ELECTRIC INDIGO-COBALT STUDIO CARD + LIVE MICRO-DEMO) -->
+        <article class="tilt-card c-12 reveal project-card" data-cat="fintech"
+          style="background:linear-gradient(130deg,#0f172a 0%,#1e1b4b 48%,#1d4ed8 115%);border-color:rgba(96,165,250,0.4);color:#fff;padding:26px;">
+          <div class="flagship-grid">
+            <div style="display:flex;flex-direction:column;gap:13px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <span style="padding:4px 11px;border-radius:999px;background:rgba(255,77,90,0.2);border:1px solid rgba(255,107,120,0.5);color:#fda4af;font-size:11px;font-weight:700;">
+                  ★ NEW · 115 KB OFFLINE PWA
                 </span>
-                <span class="font-mono-code" style="font-size:11px;color:rgba(255,255,255,0.75);">React 19 · TypeScript · Pure SVG · 20/20 Vitest</span>
+                <span class="font-mono" style="font-size:11px;color:#93c5fd;">React 19 · TS · 20/20 Tests</span>
               </div>
 
-              <h3 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.12;letter-spacing:-0.02em;">
-                <span class="font-serif-display" style="color:#f7d87c;font-weight:400;">धन्न</span> Dhann — Indian Personal Finance &amp; 8-Step Wealth Yatra
+              <h3 class="font-display" style="margin:0;font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.08;">
+                Dhann (धन्न) — Wealth &amp; Tax PWA
               </h3>
 
-              <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(236,253,245,0.88);">
-                Rebuilt from a 10MB Flutter canvas bundle into a sub-150ms native DOM PWA with 120fps sliders, bilingual <strong>EN / हिन्दी</strong>, and a connected 8-Step <em>Dhann Yatra</em> Net-Worth dashboard across 10 verified Indian calculators — FY 2025-26 Tax (₹12L 87A rebate + marginal relief), SIP/XIRR, Home Loan Prepay vs SIP (12.5% LTCG), EPF ₹15K EPS cap, PPF, FD (Sec 194A TDS), NPS, Car Loan &amp; FIRE.
+              <p style="margin:0;font-size:14.5px;color:#cbd5e1;line-height:1.5;">
+                10 Indian finance calculators, FY 2025-26 Tax (₹12L rebate), 8-Step <em>Dhann Yatra</em> &amp; EN/हिन्दी.
               </p>
 
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="font-mono" style="font-size:11px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,0.1);color:#e0f2fe;">150ms Load</span>
+                <span class="font-mono" style="font-size:11px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,0.1);color:#e0f2fe;">120fps Sliders</span>
+                <span class="font-mono" style="font-size:11px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,0.1);color:#e0f2fe;">Pure SVG</span>
+                <span class="font-mono" style="font-size:11px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,0.1);color:#e0f2fe;">100% Offline</span>
+              </div>
+
               <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
-                <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-gold">
-                  Launch Full Dhann App ↗
+                <a href="https://diyu04.github.io/dhann/" target="_blank" rel="noopener" class="btn btn-coral">
+                  Launch Dhann ↗
                 </a>
                 <a href="https://github.com/Diyu04/dhann" target="_blank" rel="noopener" class="btn"
                    style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);">
-                  Source Code
+                  GitHub
                 </a>
                 <a href="https://github.com/Diyu04/dhann/releases/latest/download/dhann-v1.0.0.apk" target="_blank" rel="noopener" class="btn"
-                   style="background:rgba(0,0,0,0.22);color:#e2f7ee;border-color:rgba(255,255,255,0.16);">
-                  Android APK
+                   style="background:rgba(0,0,0,0.24);color:#e2e8f0;border-color:rgba(255,255,255,0.16);">
+                  APK
                 </a>
               </div>
             </div>
 
-            <!-- LIVE MINI INTERACTIVE SIP SANDBOX -->
-            <div style="border-radius:20px;background:rgba(6,24,18,0.52);border:1px solid rgba(255,255,255,0.16);padding:20px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
-                <span class="font-mono-code" style="font-size:10.5px;color:#f7d87c;letter-spacing:0.06em;">LIVE MICRO-DEMO · DRAG TO TEST</span>
-                <span class="font-mono-code" style="font-size:11px;color:#6ee7b7;">12% p.a. · 10% Step-Up</span>
+            <!-- Interactive Mini SIP Demo -->
+            <div style="border-radius:20px;background:rgba(7,10,25,0.58);border:1px solid rgba(147,197,253,0.25);padding:18px;display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;color:#38bdf8;">LIVE MICRO-SANDBOX</span>
+                <span class="font-mono" style="font-size:10.5px;color:#a78bfa;">12% · +10% Step-Up</span>
               </div>
 
               <div>
-                <div style="font-size:11px;color:rgba(236,253,245,0.75);">Projected SIP Corpus</div>
-                <div id="mini-sip-corpus" class="tabular" style="font-size:32px;font-weight:800;letter-spacing:-0.02em;color:#fff;margin-top:2px;">
+                <div id="mini-sip-corpus" class="tabular" style="font-size:32px;font-weight:800;letter-spacing:-0.02em;color:#fff;">
                   ₹1,30,25,774
                 </div>
-                <div id="mini-sip-meta" class="font-mono-code" style="font-size:11.5px;color:#f7d87c;margin-top:2px;">
+                <div id="mini-sip-meta" class="font-mono" style="font-size:11.5px;color:#7dd3fc;">
                   Invested ₹57.19 L · Gains ₹73.07 L
                 </div>
               </div>
 
-              <!-- Live SVG compounding curve -->
-              <svg id="mini-sip-svg" viewBox="0 0 320 76" style="width:100%;height:76px;overflow:visible;">
+              <svg viewBox="0 0 320 74" style="width:100%;height:74px;overflow:visible;">
                 <defs>
-                  <linearGradient id="sipFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f5cf6d" stop-opacity="0.38" />
-                    <stop offset="100%" stop-color="#f5cf6d" stop-opacity="0.0" />
+                  <linearGradient id="dhannGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
                   </linearGradient>
                 </defs>
-                <path id="mini-sip-area" fill="url(#sipFill)" />
-                <path id="mini-sip-inv" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 4" />
-                <path id="mini-sip-line" fill="none" stroke="#f5cf6d" stroke-width="2.8" stroke-linecap="round" />
+                <path id="mini-sip-area" fill="url(#dhannGlow)" />
+                <path id="mini-sip-inv" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 4" />
+                <path id="mini-sip-line" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                <circle id="mini-sip-dot" r="5" fill="#ff6b78" stroke="#fff" stroke-width="2" />
               </svg>
 
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
-                  <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px;">
-                    <span style="color:rgba(255,255,255,0.78);">Monthly SIP</span>
-                    <strong id="mini-sip-amt-lbl" class="font-mono-code" style="color:#f7d87c;">₹15,000</strong>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;">
+                    <span style="color:#cbd5e1;">SIP/mo</span>
+                    <strong id="mini-sip-amt-lbl" class="font-mono" style="color:#38bdf8;">₹15,000</strong>
                   </div>
-                  <input id="mini-sip-amt" class="mini-slider" type="range" min="2000" max="100000" step="1000" value="15000" aria-label="Monthly SIP demo slider" />
+                  <input id="mini-sip-amt" class="micro-range" type="range" min="2000" max="100000" step="1000" value="15000" aria-label="Monthly SIP slider" />
                 </div>
                 <div>
-                  <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px;">
-                    <span style="color:rgba(255,255,255,0.78);">Years</span>
-                    <strong id="mini-sip-yrs-lbl" class="font-mono-code" style="color:#f7d87c;">15 yrs</strong>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;">
+                    <span style="color:#cbd5e1;">Years</span>
+                    <strong id="mini-sip-yrs-lbl" class="font-mono" style="color:#38bdf8;">15y</strong>
                   </div>
-                  <input id="mini-sip-yrs" class="mini-slider" type="range" min="3" max="35" step="1" value="15" aria-label="Duration demo slider" />
+                  <input id="mini-sip-yrs" class="micro-range" type="range" min="3" max="35" step="1" value="15" aria-label="Years slider" />
                 </div>
               </div>
             </div>
@@ -609,507 +615,557 @@
         </article>
 
         <!-- 2. FINLENS AI -->
-        <article class="studio-card col-6 reveal project-card" data-cat="fintech ai" style="display:flex;flex-direction:column;">
-          <div class="card-preview" style="background:linear-gradient(135deg,#072c22,#0f4d3b);">
-            <div style="width:100%;max-width:340px;background:rgba(0,0,0,0.38);border:1px solid rgba(110,231,183,0.28);border-radius:14px;padding:12px 14px;color:#ecfdf5;font-size:11.5px;">
-              <div class="font-mono-code" style="color:#6ee7b7;font-size:10.5px;">SELECT category, SUM(amount) FROM upi_txns</div>
-              <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="width:68px;font-size:10.5px;color:#a7f3d0;">Food &amp; UPI</span>
-                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:78%;height:100%;background:#34d399;border-radius:99px;"></div></div>
-                  <span class="font-mono-code" style="font-size:10.5px;">₹18.4K</span>
+        <article class="tilt-card c-6 reveal project-card" data-cat="fintech ai" style="display:flex;flex-direction:column;">
+          <div class="stage" style="background:linear-gradient(135deg,#071e26,#0e3d4c);">
+            <div style="width:100%;max-width:340px;background:rgba(0,0,0,0.42);border:1px solid rgba(34,211,238,0.3);border-radius:14px;padding:12px 14px;color:#ecfeff;">
+              <div class="font-mono" style="font-size:10.5px;color:#22d3ee;">
+                SELECT merchant, SUM(₹) FROM upi<span class="cursor-blink">_</span>
+              </div>
+              <div style="margin-top:11px;display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;align-items:center;gap:8px;font-size:10.5px;">
+                  <span style="width:62px;color:#a5f3fc;">Food</span>
+                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                    <div class="bar-breathe" style="width:82%;height:100%;background:linear-gradient(90deg,#06b6d4,#38bdf8);border-radius:99px;"></div>
+                  </div>
+                  <span class="font-mono">₹18.4K</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="width:68px;font-size:10.5px;color:#fde68a;">Sub Leaks</span>
-                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:42%;height:100%;background:#f5cf6d;border-radius:99px;"></div></div>
-                  <span class="font-mono-code" style="font-size:10.5px;">₹4.9K</span>
+                <div style="display:flex;align-items:center;gap:8px;font-size:10.5px;">
+                  <span style="width:62px;color:#fde68a;">Leaks</span>
+                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                    <div class="bar-breathe" style="width:46%;height:100%;background:#fbbf24;border-radius:99px;animation-delay:-1.2s;"></div>
+                  </div>
+                  <span class="font-mono">₹4.9K</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="width:68px;font-size:10.5px;color:#fecaca;">Late-Night</span>
-                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:29%;height:100%;background:#fb7185;border-radius:99px;"></div></div>
-                  <span class="font-mono-code" style="font-size:10.5px;">₹3.1K</span>
+                <div style="display:flex;align-items:center;gap:8px;font-size:10.5px;">
+                  <span style="width:62px;color:#fda4af;">2AM UPI</span>
+                  <div style="flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                    <div class="bar-breathe" style="width:31%;height:100%;background:#ff4d5a;border-radius:99px;animation-delay:-2.1s;"></div>
+                  </div>
+                  <span class="font-mono">₹3.1K</span>
                 </div>
               </div>
             </div>
           </div>
-          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+          <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px;">
             <div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="tag-pill" style="color:var(--emerald);">Text-to-SQL</span>
-                <span class="tag-pill">100% Client-Side</span>
-                <span class="tag-pill">Gemini AI</span>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <span class="pill" style="color:var(--cyan);">Text-to-SQL</span>
+                <span class="pill">Client-Side UPI</span>
               </div>
-              <h3 style="margin:0;font-size:19px;font-weight:800;">FinLens AI: UPI Storyboard &amp; Live SQL Analyst</h3>
-              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
-                Parses noisy Indian UPI &amp; bank CSVs locally in the browser, flags recurring subscription leaks and late-night spend, and converts plain English into live read-only SQL.
+              <h3 class="font-display" style="margin:0;font-size:18.5px;">FinLens AI</h3>
+              <p style="margin:5px 0 0;font-size:13.5px;color:var(--ink-muted);">
+                Parse bank CSVs locally, spot subscription leaks &amp; query spend in plain English.
               </p>
             </div>
             <div style="display:flex;gap:8px;">
-              <a href="https://diyu04.github.io/finlens-ai/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/Diyu04/finlens-ai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              <a href="https://diyu04.github.io/finlens-ai/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch ↗</a>
+              <a href="https://github.com/Diyu04/finlens-ai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repo</a>
             </div>
           </div>
         </article>
 
         <!-- 3. DOCPILOT AI -->
-        <article class="studio-card col-6 reveal project-card" data-cat="ai" style="display:flex;flex-direction:column;">
-          <div class="card-preview" style="background:linear-gradient(135deg,#131b3a,#1e2f63);">
-            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.09);border:1px solid rgba(129,140,248,0.35);border-radius:11px;padding:9px 12px;color:#e0e7ff;">
-                <span style="font-size:11.5px;font-weight:600;">Chunk #4 · SLA Escalation Clause</span>
-                <span class="font-mono-code" style="font-size:11px;color:#38bdf8;font-weight:700;">BM25 0.94</span>
+        <article class="tilt-card c-6 reveal project-card" data-cat="ai" style="display:flex;flex-direction:column;">
+          <div class="stage" style="background:linear-gradient(135deg,#141132,#281c59);">
+            <div class="scan-beam"></div>
+            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,0.1);border:1px solid rgba(167,139,250,0.45);color:#f5f3ff;">
+                <span style="font-size:11.5px;font-weight:700;">§2.4 SLA Escalation Window</span>
+                <span class="font-mono" style="font-size:11px;color:#38bdf8;font-weight:700;">0.94</span>
               </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.06);border:1px solid rgba(129,140,248,0.22);border-radius:11px;padding:9px 12px;color:#c7d2fe;">
-                <span style="font-size:11.5px;">Chunk #11 · Refund Window Policy</span>
-                <span class="font-mono-code" style="font-size:11px;color:#a5b4fc;">BM25 0.87</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,0.06);border:1px solid rgba(167,139,250,0.22);color:#ddd6fe;">
+                <span style="font-size:11.5px;">§5.1 Refund &amp; Dispute Policy</span>
+                <span class="font-mono" style="font-size:11px;color:#c4b5fd;">0.87</span>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#93c5fd;padding:0 4px;" class="font-mono-code">
-                <span>✓ 15/15 Eval Suite Passed</span>
-                <span>[cite: p.4 §2]</span>
+              <div class="font-mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:#7dd3fc;padding:0 4px;">
+                <span>● BM25 Retrieval Live</span>
+                <span>15/15 Eval Pass</span>
               </div>
             </div>
           </div>
-          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+          <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px;">
             <div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="tag-pill" style="color:var(--indigo);">Grounded RAG</span>
-                <span class="tag-pill">Okapi BM25</span>
-                <span class="tag-pill">15-Case Eval</span>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <span class="pill" style="color:var(--violet);">Grounded RAG</span>
+                <span class="pill">BM25 + Evals</span>
               </div>
-              <h3 style="margin:0;font-size:19px;font-weight:800;">DocPilot AI: Grounded RAG &amp; Eval Copilot</h3>
-              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
-                Document &amp; meeting intelligence copilot with overlapping sentence-aware chunking, live BM25 score inspection, clickable inline citations, and an automated 15-case eval harness.
+              <h3 class="font-display" style="margin:0;font-size:18.5px;">DocPilot AI</h3>
+              <p style="margin:5px 0 0;font-size:13.5px;color:var(--ink-muted);">
+                Document copilot with Okapi BM25 inspector, clickable citations &amp; 15-case evals.
               </p>
             </div>
             <div style="display:flex;gap:8px;">
-              <a href="https://diyu04.github.io/docpilot-ai/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/Diyu04/docpilot-ai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              <a href="https://diyu04.github.io/docpilot-ai/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch ↗</a>
+              <a href="https://github.com/Diyu04/docpilot-ai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repo</a>
             </div>
           </div>
         </article>
 
-        <!-- 4. NAMMA BENGALURU PULSE -->
-        <article class="studio-card col-6 reveal project-card" data-cat="data" style="display:flex;flex-direction:column;">
-          <div class="card-preview" style="background:linear-gradient(135deg,#24153d,#3b1d5e);">
-            <svg viewBox="0 0 340 120" style="width:100%;max-width:340px;height:120px;">
-              <path d="M18,70 C72,58 128,42 176,55 C224,68 276,40 322,32" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round" />
-              <path d="M148,14 C156,38 166,68 184,92" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
-              <path d="M18,70 C72,58 128,42 176,55 C224,68 276,40 322,32" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 18" class="animate-dash" />
-              <circle cx="163" cy="52" r="7" fill="#facc15" stroke="#1e1b4b" stroke-width="2.5" />
-              <circle cx="72" cy="57" r="4.5" fill="#e9d5ff" />
-              <circle cx="268" cy="46" r="4.5" fill="#e9d5ff" />
-              <circle cx="155" cy="26" r="4.5" fill="#bbf7d0" />
-              <circle cx="179" cy="84" r="4.5" fill="#bbf7d0" />
-              <text x="178" y="45" fill="#fef08a" font-size="10" font-weight="700" font-family="JetBrains Mono">Majestic · 33.8M rides</text>
-              <text x="18" y="112" fill="#d8b4fe" font-size="10" font-family="JetBrains Mono">83 BMRCL Stations · ₹19,927 Cr BBMP · 80 IISc Wards</text>
+        <!-- 4. NAMMA BENGALURU PULSE (ANIMATED METRO TRAINS!) -->
+        <article class="tilt-card c-6 reveal project-card" data-cat="data" style="display:flex;flex-direction:column;">
+          <div class="stage" style="background:linear-gradient(135deg,#1d1038,#35185c);">
+            <svg viewBox="0 0 340 124" style="width:100%;max-width:340px;height:124px;">
+              <path id="purpleLine" d="M16,70 C74,56 128,42 174,54 C222,66 276,38 324,30" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round" />
+              <path id="greenLine" d="M148,12 C156,38 166,68 184,92" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
+              <!-- Moving Metro Trains -->
+              <circle r="4.5" fill="#fff" filter="drop-shadow(0 0 6px #e879f9)">
+                <animateMotion dur="3.4s" repeatCount="indefinite" path="M16,70 C74,56 128,42 174,54 C222,66 276,38 324,30" />
+              </circle>
+              <circle r="4.5" fill="#fff" filter="drop-shadow(0 0 6px #4ade80)">
+                <animateMotion dur="2.6s" repeatCount="indefinite" path="M148,12 C156,38 166,68 184,92" />
+              </circle>
+              <!-- Pulsing Majestic Interchange -->
+              <circle cx="163" cy="51" r="12" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.5">
+                <animate attributeName="r" values="7;16;7" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="163" cy="51" r="6" fill="#facc15" stroke="#1e1b4b" stroke-width="2" />
+              <text x="179" y="45" fill="#fef08a" font-size="10.5" font-weight="700" font-family="JetBrains Mono">Majestic · 33.8M</text>
+              <text x="16" y="114" fill="#d8b4fe" font-size="10" font-family="JetBrains Mono">83 Stations · ₹19,927 Cr BBMP · 80 Water Wards</text>
             </svg>
           </div>
-          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+          <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px;">
             <div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="tag-pill">Deck.gl &amp; Leaflet</span>
-                <span class="tag-pill">BMRCL RTI</span>
-                <span class="tag-pill">BBMP · IISc</span>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <span class="pill">Deck.gl</span>
+                <span class="pill">BMRCL · BBMP · IISc</span>
               </div>
-              <h3 style="margin:0;font-size:19px;font-weight:800;">Namma Bengaluru Pulse: Metro, Budget &amp; Water</h3>
-              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
-                Geospatial civic explorer blending 33.8M hourly Namma Metro rides across 83 stations, ₹19,927 Cr BBMP municipal budget allocations, live AQI, and IISc's 80 groundwater-stressed wards.
+              <h3 class="font-display" style="margin:0;font-size:18.5px;">Namma Bengaluru Pulse</h3>
+              <p style="margin:5px 0 0;font-size:13.5px;color:var(--ink-muted);">
+                24-hour animated Metro pulse, civic budget treemap, live AQI &amp; groundwater map.
               </p>
             </div>
             <div style="display:flex;gap:8px;">
-              <a href="https://diyu04.github.io/namma-bengaluru-pulse/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/Diyu04/namma-bengaluru-pulse" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              <a href="https://diyu04.github.io/namma-bengaluru-pulse/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch ↗</a>
+              <a href="https://github.com/Diyu04/namma-bengaluru-pulse" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repo</a>
             </div>
           </div>
         </article>
 
-        <!-- 5. INDIA SKIES DGCA -->
-        <article class="studio-card col-6 reveal project-card" data-cat="data" style="display:flex;flex-direction:column;">
-          <div class="card-preview" style="background:linear-gradient(135deg,#0c2339,#113b5c);">
-            <svg viewBox="0 0 340 120" style="width:100%;max-width:340px;height:120px;">
-              <path d="M96,26 Q170,12 246,68" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5" class="animate-dash" />
-              <path d="M96,26 Q116,74 168,94" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="6 6" class="animate-dash" />
-              <path d="M168,94 Q212,86 246,68" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 5" class="animate-dash" />
-              <circle cx="96" cy="26" r="5.5" fill="#38bdf8" /><text x="106" y="29" fill="#e0f2fe" font-size="10.5" font-weight="700" font-family="JetBrains Mono">DEL</text>
-              <circle cx="246" cy="68" r="5.5" fill="#34d399" /><text x="256" y="71" fill="#d1fae5" font-size="10.5" font-weight="700" font-family="JetBrains Mono">BOM</text>
-              <circle cx="168" cy="94" r="6.5" fill="#fbbf24" /><text x="179" y="98" fill="#fef3c7" font-size="10.5" font-weight="700" font-family="JetBrains Mono">BLR ▲</text>
-              <text x="18" y="114" fill="#93c5fd" font-size="10" font-family="JetBrains Mono">142 Months DGCA · 50 Airports · 220 Corridors</text>
+        <!-- 5. INDIA SKIES DGCA (ANIMATED AIRCRAFT + RADAR SWEEP!) -->
+        <article class="tilt-card c-6 reveal project-card" data-cat="data" style="display:flex;flex-direction:column;">
+          <div class="stage" style="background:linear-gradient(135deg,#081d36,#103763);">
+            <svg viewBox="0 0 340 124" style="width:100%;max-width:340px;height:124px;">
+              <circle cx="170" cy="60" r="46" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="1" />
+              <circle cx="170" cy="60" r="24" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="1" />
+              <line x1="170" y1="60" x2="170" y2="14" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" class="radar-sweep" />
+              <path d="M92,24 Q170,10 248,66" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M92,24 Q116,74 168,94" fill="none" stroke="rgba(251,191,36,0.75)" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M168,94 Q212,86 248,66" fill="none" stroke="rgba(52,211,153,0.65)" stroke-width="1.8" stroke-dasharray="4 4" />
+              <!-- Flying Aircraft Dots -->
+              <circle r="3.8" fill="#fbbf24">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M92,24 Q116,74 168,94" />
+              </circle>
+              <circle r="3.5" fill="#38bdf8">
+                <animateMotion dur="3.6s" repeatCount="indefinite" path="M92,24 Q170,10 248,66" />
+              </circle>
+              <circle r="3.5" fill="#34d399">
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M168,94 Q212,86 248,66" />
+              </circle>
+              <circle cx="92" cy="24" r="5" fill="#38bdf8" /><text x="101" y="27" fill="#e0f2fe" font-size="10" font-weight="700" font-family="JetBrains Mono">DEL</text>
+              <circle cx="248" cy="66" r="5" fill="#34d399" /><text x="257" y="69" fill="#d1fae5" font-size="10" font-weight="700" font-family="JetBrains Mono">BOM</text>
+              <circle cx="168" cy="94" r="5.5" fill="#fbbf24" /><text x="178" y="98" fill="#fef3c7" font-size="10" font-weight="700" font-family="JetBrains Mono">BLR ▲</text>
+              <text x="16" y="116" fill="#93c5fd" font-size="10" font-family="JetBrains Mono">142 Months DGCA · 50 Airports · 220 Routes</text>
             </svg>
           </div>
-          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+          <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px;">
             <div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="tag-pill" style="color:var(--cyan);">142 Months DGCA</span>
-                <span class="tag-pill">Apache ECharts</span>
-                <span class="tag-pill">Route Radar</span>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <span class="pill" style="color:var(--cobalt);">12-Yr DGCA</span>
+                <span class="pill">Route Radar</span>
               </div>
-              <h3 style="margin:0;font-size:19px;font-weight:800;">India Skies: 12-Year DGCA Aviation Explorer</h3>
-              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
-                Interactive 50-airport and 220-corridor route radar analyzing 2015–2026 official DGCA passenger traffic, airline load factors, HHI concentration, and Bengaluru's surge past Mumbai CSMIA.
+              <h3 class="font-display" style="margin:0;font-size:18.5px;">India Skies (DGCA)</h3>
+              <p style="margin:5px 0 0;font-size:13.5px;color:var(--ink-muted);">
+                50-airport airspace radar tracking 2015–2026 passenger share, load factors &amp; BLR surge.
               </p>
             </div>
             <div style="display:flex;gap:8px;">
-              <a href="https://diyu04.github.io/india-skies-dgca/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/Diyu04/india-skies-dgca" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              <a href="https://diyu04.github.io/india-skies-dgca/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch ↗</a>
+              <a href="https://github.com/Diyu04/india-skies-dgca" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repo</a>
             </div>
           </div>
         </article>
 
         <!-- 6. INDIA MACRO & UPI PULSE -->
-        <article class="studio-card col-6 reveal project-card" data-cat="data fintech" style="display:flex;flex-direction:column;">
-          <div class="card-preview" style="background:linear-gradient(135deg,#082b2e,#0f4d52);">
-            <svg viewBox="0 0 340 120" style="width:100%;max-width:340px;height:120px;">
+        <article class="tilt-card c-6 reveal project-card" data-cat="data fintech" style="display:flex;flex-direction:column;">
+          <div class="stage" style="background:linear-gradient(135deg,#071c2b,#0c3854);">
+            <svg viewBox="0 0 340 124" style="width:100%;max-width:340px;height:124px;">
               <defs>
-                <linearGradient id="upiGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.45" />
-                  <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+                <linearGradient id="upiBlue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
                 </linearGradient>
               </defs>
-              <path d="M16,96 L60,94 L105,89 L150,76 L195,58 L240,38 L285,24 L322,16 L322,96 Z" fill="url(#upiGrad)" />
-              <path d="M16,96 L60,94 L105,89 L150,76 L195,58 L240,38 L285,24 L322,16" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" />
-              <circle cx="322" cy="16" r="5" fill="#f5cf6d" />
-              <text x="16" y="28" fill="#ccfbf1" font-size="11.5" font-weight="700" font-family="JetBrains Mono">NPCI UPI · 128 Months</text>
-              <text x="16" y="45" fill="#5eead4" font-size="10" font-family="JetBrains Mono">36 States · 780 Districts · RBI + World Bank</text>
-              <text x="16" y="114" fill="#99f6e4" font-size="10" font-family="JetBrains Mono">2016 ─────────────────────────→ 2026</text>
+              <path d="M16,96 L60,94 L105,88 L150,75 L195,56 L240,36 L285,22 L322,14 L322,96 Z" fill="url(#upiBlue)" />
+              <path d="M16,96 L60,94 L105,88 L150,75 L195,56 L240,36 L285,22 L322,14" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+              <circle r="4.5" fill="#ff6b78" stroke="#fff" stroke-width="1.5">
+                <animateMotion dur="3.8s" repeatCount="indefinite" path="M16,96 L60,94 L105,88 L150,75 L195,56 L240,36 L285,22 L322,14" />
+              </circle>
+              <text x="16" y="28" fill="#e0f2fe" font-size="11.5" font-weight="700" font-family="JetBrains Mono">NPCI UPI · 128 Months</text>
+              <text x="16" y="45" fill="#7dd3fc" font-size="10" font-family="JetBrains Mono">36 States · 780 Districts · RBI + GDP</text>
+              <text x="16" y="114" fill="#93c5fd" font-size="10" font-family="JetBrains Mono">2016 ────────────────────────→ 2026</text>
             </svg>
           </div>
-          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+          <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px;">
             <div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="tag-pill">NPCI · RBI · World Bank</span>
-                <span class="tag-pill">GeoJSON</span>
-                <span class="tag-pill">14/14 Tests</span>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <span class="pill">NPCI · RBI</span>
+                <span class="pill">GeoJSON Map</span>
               </div>
-              <h3 style="margin:0;font-size:19px;font-weight:800;">India Macro &amp; UPI Pulse (2016–2026)</h3>
-              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
-                Pairs 128 consecutive months of official NPCI UPI payment statistics (P2P vs P2M merchant takeover, ticket compression, top apps &amp; banks) with World Bank GDP/CPI and RBI rates.
+              <h3 class="font-display" style="margin:0;font-size:18.5px;">India Macro &amp; UPI Pulse</h3>
+              <p style="margin:5px 0 0;font-size:13.5px;color:var(--ink-muted);">
+                128 months of NPCI UPI P2P/P2M volume paired with RBI policy rates &amp; World Bank GDP.
               </p>
             </div>
             <div style="display:flex;gap:8px;">
-              <a href="https://diyu04.github.io/india-macro-upi/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/Diyu04/india-macro-upi" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              <a href="https://diyu04.github.io/india-macro-upi/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch ↗</a>
+              <a href="https://github.com/Diyu04/india-macro-upi" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repo</a>
             </div>
           </div>
         </article>
 
-        <!-- 7. TRY THIS REPO -->
-        <article class="studio-card col-6 reveal project-card" data-cat="dev ai" style="display:flex;flex-direction:column;">
-          <div class="card-preview" style="background:linear-gradient(135deg,#33180c,#592512);">
-            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;color:#ffedd5;">
-              <div class="font-mono-code" style="font-size:10.5px;color:#fdba74;">BENCHMARK · 10M UPI ROWS AGGREGATION</div>
+        <!-- 7. TRY THIS REPO (LIVE BENCHMARK RACE!) -->
+        <article class="tilt-card c-6 reveal project-card" data-cat="dev ai" style="display:flex;flex-direction:column;">
+          <div class="stage" style="background:linear-gradient(135deg,#2a1019,#4c1626);">
+            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:11px;color:#fff1f2;">
+              <div class="font-mono" style="font-size:10.5px;color:#fda4af;">LIVE RACE · 10M UPI ROWS</div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;" class="font-mono-code">
-                  <span>DuckDB 2.0</span><strong style="color:#4ade80;">35.7 ms (325× faster)</strong>
+                <div class="font-mono" style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+                  <span>DuckDB 2.0</span><strong style="color:#4ade80;">35.7 ms · 325×</strong>
                 </div>
-                <div style="height:8px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
-                  <div style="width:8%;height:100%;background:#4ade80;border-radius:99px;"></div>
+                <div style="height:9px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                  <div class="race-fast" style="height:100%;background:#4ade80;border-radius:99px;"></div>
                 </div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;" class="font-mono-code">
-                  <span>SQLite Baseline</span><span style="color:#fca5a5;">11,600 ms</span>
+                <div class="font-mono" style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+                  <span>SQLite</span><span style="color:#fda4af;">11,600 ms</span>
                 </div>
-                <div style="height:8px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
-                  <div style="width:94%;height:100%;background:#fb7185;border-radius:99px;"></div>
+                <div style="height:9px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                  <div class="race-slow" style="height:100%;background:#ff4d5a;border-radius:99px;"></div>
                 </div>
               </div>
             </div>
           </div>
-          <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:16px;">
+          <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px;">
             <div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="tag-pill" style="color:var(--vermilion);">Benchmarks</span>
-                <span class="tag-pill">DuckDB 2.0 · Polars</span>
-                <span class="tag-pill">Hono · Arrow</span>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <span class="pill" style="color:var(--coral);">325× Benchmarks</span>
+                <span class="pill">DuckDB · Polars · Hono</span>
               </div>
-              <h3 style="margin:0;font-size:19px;font-weight:800;">Try This Repo: 5-Min OSS Guides &amp; Recipes</h3>
-              <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
-                Interactive engineering guides with verified local benchmarks: 10M UPI rows in 35.7ms with DuckDB 2.0, Zero-Copy Apache Arrow across Pydantic + Polars, and zero-cloud MarkItDown RAG.
+              <h3 class="font-display" style="margin:0;font-size:18.5px;">Try This Repo</h3>
+              <p style="margin:5px 0 0;font-size:13.5px;color:var(--ink-muted);">
+                5-minute visual OSS guides &amp; real benchmarks across DuckDB 2.0, Arrow &amp; MarkItDown.
               </p>
             </div>
             <div style="display:flex;gap:8px;">
               <a href="https://diyu04.github.io/try-this-repo/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read Guides ↗</a>
-              <a href="https://github.com/Diyu04/try-this-repo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+              <a href="https://github.com/Diyu04/try-this-repo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repo</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- OPEN-SOURCE CONTRIBUTIONS -->
-    <section id="oss" class="reveal" style="padding-top:68px;">
-      <div style="margin-bottom:20px;">
-        <span class="font-mono-code" style="font-size:11.5px;font-weight:600;color:var(--emerald);text-transform:uppercase;letter-spacing:0.1em;">Upstream Engineering</span>
-        <h2 style="margin:4px 0 0;font-size:clamp(1.6rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.025em;">
-          Open-Source Pull Requests
-        </h2>
-      </div>
-
-      <div class="bento-grid">
-        <a href="https://github.com/strawberry-graphql/strawberry/pull/4948" target="_blank" rel="noopener" class="studio-card col-4" style="padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--emerald);">PR #4948</span>
-              <span class="tag-pill">Python · GraphQL</span>
-            </div>
-            <h3 style="margin:0;font-size:16px;font-weight:800;">strawberry-graphql/strawberry</h3>
-            <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-muted);">
-              Convert directive input objects cleanly when <code>info</code> is requested in directive resolvers + regression tests.
-            </p>
+    <!-- OPEN SOURCE (CRISP 1-LINERS) -->
+    <section id="oss" class="reveal" style="padding-top:62px;">
+      <h2 class="font-display" style="margin:0 0 18px;font-size:clamp(1.5rem,3vw,2.05rem);font-weight:800;">
+        Open-Source PRs
+      </h2>
+      <div class="grid-12">
+        <a href="https://github.com/strawberry-graphql/strawberry/pull/4948" target="_blank" rel="noopener" class="tilt-card c-4" style="padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="font-mono" style="font-size:11.5px;font-weight:700;color:var(--cobalt);">#4948</span>
+            <span class="pill">Python</span>
           </div>
-          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Inspect Pull Request ↗</span>
+          <div class="font-display" style="font-size:15.5px;font-weight:700;">strawberry-graphql</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">Directive input conversion + tests</div>
         </a>
 
-        <a href="https://github.com/vitejs/vite-plugin-react/pull/1684" target="_blank" rel="noopener" class="studio-card col-4" style="padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--gold);">PR #1684</span>
-              <span class="tag-pill">TypeScript · Vite</span>
-            </div>
-            <h3 style="margin:0;font-size:16px;font-weight:800;">vitejs/vite-plugin-react</h3>
-            <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-muted);">
-              Validate server action export names during Vite dev mode to maintain strict dev/prod parity.
-            </p>
+        <a href="https://github.com/vitejs/vite-plugin-react/pull/1684" target="_blank" rel="noopener" class="tilt-card c-4" style="padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="font-mono" style="font-size:11.5px;font-weight:700;color:var(--violet);">#1684</span>
+            <span class="pill">TypeScript</span>
           </div>
-          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Inspect Pull Request ↗</span>
+          <div class="font-display" style="font-size:15.5px;font-weight:700;">vite-plugin-react</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">Dev/prod server action export checks</div>
         </a>
 
-        <a href="https://github.com/dotansimha/graphql-code-generator/pull/11183" target="_blank" rel="noopener" class="studio-card col-4" style="padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--indigo);">PR #11183</span>
-              <span class="tag-pill">TypeScript · AST</span>
-            </div>
-            <h3 style="margin:0;font-size:16px;font-weight:800;">graphql-code-generator</h3>
-            <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-muted);">
-              Preserve fragment type merging accurately when combining GraphQL selection sets.
-            </p>
+        <a href="https://github.com/dotansimha/graphql-code-generator/pull/11183" target="_blank" rel="noopener" class="tilt-card c-4" style="padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="font-mono" style="font-size:11.5px;font-weight:700;color:var(--coral);">#11183</span>
+            <span class="pill">GraphQL AST</span>
           </div>
-          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Inspect Pull Request ↗</span>
+          <div class="font-display" style="font-size:15.5px;font-weight:700;">graphql-code-generator</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">Fragment type merging in selection sets</div>
         </a>
       </div>
     </section>
 
-    <!-- TECH STACK MARQUEE + EDUCATION -->
-    <section id="stack" class="reveal" style="padding-top:68px;display:flex;flex-direction:column;gap:24px;">
-      <div>
-        <span class="font-mono-code" style="font-size:11.5px;font-weight:600;color:var(--vermilion);text-transform:uppercase;letter-spacing:0.1em;">Toolbox &amp; Credentials</span>
-        <h2 style="margin:4px 0 0;font-size:clamp(1.6rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.025em;">
-          Stack &amp; Background
-        </h2>
-      </div>
+    <!-- DUAL-ROW KINETIC TECH STACK -->
+    <section id="stack" class="reveal" style="padding-top:62px;display:flex;flex-direction:column;gap:14px;">
+      <h2 class="font-display" style="margin:0 0 6px;font-size:clamp(1.5rem,3vw,2.05rem);font-weight:800;">
+        Stack
+      </h2>
 
-      <!-- Kinetic Marquee -->
-      <div style="overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);padding:6px 0;">
-        <div class="marquee-track">
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">React 19</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">TypeScript</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Vite</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Python</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">SQL &amp; DuckDB 2.0</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Polars</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Grounded RAG &amp; BM25</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Apache ECharts &amp; Deck.gl</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Playwright &amp; Vitest</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Node.js &amp; Hono</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">PostgreSQL &amp; MongoDB</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">GitHub Actions CI/CD</span>
-          <!-- Duplicate for seamless loop -->
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">React 19</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">TypeScript</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Vite</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Python</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">SQL &amp; DuckDB 2.0</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Polars</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Grounded RAG &amp; BM25</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Apache ECharts &amp; Deck.gl</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Playwright &amp; Vitest</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">Node.js &amp; Hono</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">PostgreSQL &amp; MongoDB</span>
-          <span class="tag-pill" style="padding:8px 16px;font-size:13px;">GitHub Actions CI/CD</span>
+      <div style="overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);display:flex;flex-direction:column;gap:10px;">
+        <div class="marquee-l">
+          <span class="pill" style="padding:8px 16px;font-size:13px;">React 19</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">TypeScript</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Python</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Vite</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">DuckDB 2.0</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Polars</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Tailwind CSS</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">SQL</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">React 19</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">TypeScript</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Python</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Vite</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">DuckDB 2.0</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Polars</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Tailwind CSS</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">SQL</span>
         </div>
-      </div>
-
-      <div class="bento-grid">
-        <div class="studio-card col-6" style="padding:22px;">
-          <span class="font-mono-code" style="font-size:11px;color:var(--emerald);font-weight:700;">2021 – 2025 · EDUCATION</span>
-          <h3 style="margin:6px 0 4px;font-size:18px;font-weight:800;">B.E. Computer Science &amp; Engineering</h3>
-          <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Chitkara University, Rajpura, Punjab · <strong style="color:var(--ink);">8.66 / 10 CGPA</strong></p>
-          <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-muted);">CBSE Distinction: Class X — <strong>95.8%</strong> · Class XII — <strong>93.2%</strong> (Dyal Singh Public School)</p>
-        </div>
-
-        <div class="studio-card col-6" style="padding:22px;">
-          <span class="font-mono-code" style="font-size:11px;color:var(--gold);font-weight:700;">PROBLEM SOLVING</span>
-          <h3 style="margin:6px 0 4px;font-size:18px;font-weight:800;">524+ LeetCode Problems · 5★ HackerRank</h3>
-          <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Strong foundations in Trees, Graphs, Dynamic Programming, OOPS, DBMS &amp; automated QA pipelines.</p>
-          <div style="margin-top:10px;">
-            <a href="https://leetcode.com/u/CodingDiva/" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:700;color:var(--emerald);text-decoration:none;">View CodingDiva Profile ↗</a>
-          </div>
+        <div class="marquee-r">
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Grounded RAG &amp; BM25</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Playwright</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Vitest</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Apache ECharts</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Deck.gl</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Node.js &amp; Hono</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">PostgreSQL</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">GitHub Actions</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Grounded RAG &amp; BM25</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Playwright</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Vitest</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Apache ECharts</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Deck.gl</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">Node.js &amp; Hono</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">PostgreSQL</span>
+          <span class="pill" style="padding:8px 16px;font-size:13px;">GitHub Actions</span>
         </div>
       </div>
     </section>
 
-    <!-- CONNECT CTA FOOTER -->
-    <section id="connect" class="reveal" style="padding-top:68px;">
-      <div class="studio-card" style="padding:34px 28px;text-align:center;background:linear-gradient(135deg,var(--bg-elev),var(--bg-soft));">
-        <span class="font-mono-code" style="font-size:11.5px;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:0.1em;">Let's Build Together</span>
-        <h2 style="margin:10px auto 12px;max-width:600px;font-size:clamp(1.85rem,4vw,2.75rem);font-weight:800;line-height:1.1;letter-spacing:-0.025em;">
-          Looking for a builder who ships <span class="font-serif-display" style="font-style:italic;font-weight:400;color:var(--emerald);">real, tested</span> products?
+    <!-- COMPACT CONNECT CTA -->
+    <section id="connect" class="reveal" style="padding-top:62px;">
+      <div class="tilt-card" style="padding:32px 24px;text-align:center;">
+        <h2 class="font-display" style="margin:0 0 14px;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;">
+          Let's build something <span class="gradient-word">fast.</span>
         </h2>
-        <p style="margin:0 auto 22px;max-width:520px;font-size:14.5px;color:var(--ink-muted);">
-          Immediate joiner in Bengaluru for Software Engineering, Applied AI, QA/Automation &amp; Data Systems roles.
-        </p>
-
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-          <button id="copy-email" type="button" class="btn btn-primary">
-            Copy diyabajaj04@gmail.com
-          </button>
+          <button id="copy-email" type="button" class="btn btn-primary">Copy diyabajaj04@gmail.com</button>
           <a href="https://www.linkedin.com/in/diyabajaj-in/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
           <a href="https://github.com/Diyu04" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-          <a href="mailto:diyabajaj04@gmail.com" class="btn btn-ghost">Send Email ↗</a>
         </div>
       </div>
 
-      <footer style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--ink-muted);">
-        <span>© 2026 Diya Bajaj · Built with zero bloat in Bengaluru</span>
-        <span class="font-mono-code">7 Live Apps · All Open Source</span>
+      <footer style="margin-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-muted);">
+        <span>© 2026 Diya Bajaj · Bengaluru</span>
+        <span class="font-mono">Chitkara CSE 8.66 · 524+ LeetCode · 7 Live Apps</span>
       </footer>
     </section>
   </main>
 
-  <div id="toast">Copied diyabajaj04@gmail.com to clipboard!</div>
+  <div id="toast">Copied diyabajaj04@gmail.com!</div>
 
   <script>
-    // 1. Theme toggle (persisted)
+    // 1. Theme toggle
     const root = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('diya_portfolio_theme');
-    if (savedTheme === 'dark') {
+    if (localStorage.getItem('diya_theme_v3') === 'dark') {
       root.classList.add('dark');
       themeBtn.textContent = '☀';
     }
     themeBtn.addEventListener('click', () => {
-      const isDark = root.classList.toggle('dark');
-      themeBtn.textContent = isDark ? '☀' : '☾';
-      localStorage.setItem('diya_portfolio_theme', isDark ? 'dark' : 'light');
+      const dark = root.classList.toggle('dark');
+      themeBtn.textContent = dark ? '☀' : '☾';
+      localStorage.setItem('diya_theme_v3', dark ? 'dark' : 'light');
     });
 
-    // 2. Live Bengaluru IST Clock
+    // 2. Live Bengaluru Clock
     const clockEl = document.getElementById('blr-clock');
-    function updateClock() {
+    function tickClock() {
       try {
-        const now = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }).format(new Date());
-        clockEl.textContent = `BLR ${now} IST`;
+        clockEl.textContent = 'BLR ' + new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date()) + ' IST';
       } catch {}
     }
-    updateClock();
-    setInterval(updateClock, 30000);
+    tickClock();
+    setInterval(tickClock, 30000);
 
-    // 3. Pointer spotlight on every studio card
-    document.querySelectorAll('.studio-card').forEach((card) => {
+    // 3. Rotating Hero Word
+    const phrases = ['FinTech PWAs.', 'AI copilots.', 'open-data maps.', 'fast SQL tools.'];
+    const wordEl = document.getElementById('rotating-word');
+    let pIdx = 0;
+    setInterval(() => {
+      wordEl.classList.add('out');
+      setTimeout(() => {
+        pIdx = (pIdx + 1) % phrases.length;
+        wordEl.textContent = phrases[pIdx];
+        wordEl.classList.remove('out');
+      }, 280);
+    }, 2600);
+
+    // 4. Count-up KPI animations
+    document.querySelectorAll('[data-target]').forEach((el) => {
+      const target = parseFloat(el.dataset.target);
+      const decimals = Number(el.dataset.decimals || 0);
+      const suffix = el.dataset.suffix || '';
+      const dur = 900;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const cur = target * eased;
+        el.textContent = (decimals ? cur.toFixed(decimals) : Math.round(cur)) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    // 5. Interactive Particle Constellation Canvas
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    const mouse = { x: -999, y: -999 };
+    const nodes = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    const count = Math.min(46, Math.max(22, Math.floor(window.innerWidth / 34)));
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1.4,
+      });
+    }
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, W, H);
+      const isDark = root.classList.contains('dark');
+      const dotColor = isDark ? 'rgba(96,165,250,0.45)' : 'rgba(37,99,235,0.28)';
+      const lineBase = isDark ? '124,58,237' : '37,99,235';
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+
+        const mdx = a.x - mouse.x, mdy = a.y - mouse.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist < 140 && mdist > 1) {
+          a.x += (mdx / mdist) * 0.6;
+          a.y += (mdy / mdist) * 0.6;
+        }
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(${lineBase},${((1 - d / 135) * (isDark ? 0.22 : 0.14)).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+    requestAnimationFrame(drawCanvas);
+
+    // 6. 3D Tilt + Spotlight on hover
+    document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        if (window.innerWidth >= 900 && !e.target.closest('input')) {
+          const rx = ((y / r.height) - 0.5) * -4.5;
+          const ry = ((x / r.width) - 0.5) * 4.5;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
       });
     });
 
-    // 4. Scroll-reveal animations
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
+    // 7. Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    // 5. Category filter chips
-    const chips = document.querySelectorAll('.filter-chip');
+    // 8. Category filters
+    const chips = document.querySelectorAll('.chip');
     const cards = document.querySelectorAll('.project-card');
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
         chips.forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        const filter = chip.dataset.filter;
+        const f = chip.dataset.filter;
         cards.forEach((card) => {
-          const cats = (card.dataset.cat || '').split(' ');
-          const show = filter === 'all' || cats.includes(filter);
-          card.classList.toggle('hidden-card', !show);
+          card.classList.toggle('hidden-card', f !== 'all' && !(card.dataset.cat || '').split(' ').includes(f));
         });
       });
     });
 
-    // 6. Live Mini SIP Interactive Sandbox inside Dhann card!
-    const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
-    function compactINR(v) {
-      if (v >= 1e7) return `₹${(v / 1e7).toFixed(2)} Cr`;
-      if (v >= 1e5) return `₹${(v / 1e5).toFixed(2)} L`;
-      return inrFmt.format(Math.round(v));
-    }
-
-    const amtInput = document.getElementById('mini-sip-amt');
-    const yrsInput = document.getElementById('mini-sip-yrs');
-    const corpusEl = document.getElementById('mini-sip-corpus');
-    const metaEl = document.getElementById('mini-sip-meta');
-    const amtLbl = document.getElementById('mini-sip-amt-lbl');
-    const yrsLbl = document.getElementById('mini-sip-yrs-lbl');
-    const linePath = document.getElementById('mini-sip-line');
-    const invPath = document.getElementById('mini-sip-inv');
-    const areaPath = document.getElementById('mini-sip-area');
-
-    function renderMiniSIP() {
-      const pmt = Number(amtInput.value);
-      const yrs = Number(yrsInput.value);
-      const r = 0.12 / 12;
-      const annualGrowth = Math.pow(1 + r, 12);
-      const sipFactor = ((annualGrowth - 1) / r) * (1 + r);
-
+    // 9. Live Mini SIP Sandbox
+    const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    const compact = (v) => v >= 1e7 ? `₹${(v/1e7).toFixed(2)} Cr` : v >= 1e5 ? `₹${(v/1e5).toFixed(2)} L` : inr.format(Math.round(v));
+    const amtIn = document.getElementById('mini-sip-amt');
+    const yrsIn = document.getElementById('mini-sip-yrs');
+    function updateSIP() {
+      const pmt = Number(amtIn.value), yrs = Number(yrsIn.value);
+      const r = 0.01, g = Math.pow(1 + r, 12), f = ((g - 1) / r) * (1 + r);
       let val = 0, inv = 0, cur = pmt;
-      const ptsVal = [0], ptsInv = [0];
-      for (let y = 1; y <= yrs; y++) {
-        val = val * annualGrowth + cur * sipFactor;
-        inv += cur * 12;
-        ptsVal.push(val);
-        ptsInv.push(inv);
-        cur *= 1.1; // 10% annual step-up
-      }
-
-      amtLbl.textContent = inrFmt.format(pmt);
-      yrsLbl.textContent = `${yrs} yrs`;
-      corpusEl.textContent = inrFmt.format(Math.round(val));
-      metaEl.textContent = `Invested ${compactINR(inv)} · Gains ${compactINR(val - inv)}`;
-
-      const W = 320, H = 72, maxV = Math.max(1, val * 1.05);
-      const toXY = (arr) =>
-        arr.map((v, i) => `${i === 0 ? 'M' : 'L'}${((i / yrs) * W).toFixed(1)},${(H - (v / maxV) * (H - 6)).toFixed(1)}`).join(' ');
-
-      const dVal = toXY(ptsVal);
-      linePath.setAttribute('d', dVal);
-      invPath.setAttribute('d', toXY(ptsInv));
-      areaPath.setAttribute('d', `${dVal} L${W},${H} L0,${H} Z`);
+      const pv = [0], pi = [0];
+      for (let y = 1; y <= yrs; y++) { val = val * g + cur * f; inv += cur * 12; pv.push(val); pi.push(inv); cur *= 1.1; }
+      document.getElementById('mini-sip-amt-lbl').textContent = inr.format(pmt);
+      document.getElementById('mini-sip-yrs-lbl').textContent = `${yrs}y`;
+      document.getElementById('mini-sip-corpus').textContent = inr.format(Math.round(val));
+      document.getElementById('mini-sip-meta').textContent = `Invested ${compact(inv)} · Gains ${compact(val - inv)}`;
+      const W = 320, H = 70, maxV = Math.max(1, val * 1.06);
+      const path = (a) => a.map((v, i) => `${i===0?'M':'L'}${((i/yrs)*W).toFixed(1)},${(H-(v/maxV)*(H-6)).toFixed(1)}`).join(' ');
+      const d = path(pv);
+      document.getElementById('mini-sip-line').setAttribute('d', d);
+      document.getElementById('mini-sip-inv').setAttribute('d', path(pi));
+      document.getElementById('mini-sip-area').setAttribute('d', `${d} L${W},${H} L0,${H} Z`);
+      const dot = document.getElementById('mini-sip-dot');
+      dot.setAttribute('cx', W);
+      dot.setAttribute('cy', (H - (val / maxV) * (H - 6)).toFixed(1));
     }
-    amtInput.addEventListener('input', renderMiniSIP);
-    yrsInput.addEventListener('input', renderMiniSIP);
-    renderMiniSIP();
+    amtIn.addEventListener('input', updateSIP);
+    yrsIn.addEventListener('input', updateSIP);
+    updateSIP();
 
-    // 7. Copy email toast
+    // 10. Copy email toast
     const toast = document.getElementById('toast');
     document.getElementById('copy-email').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('diyabajaj04@gmail.com');
-      } catch {}
+      try { await navigator.clipboard.writeText('diyabajaj04@gmail.com'); } catch {}
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
+      setTimeout(() => toast.classList.remove('show'), 2200);
     });
   </script>
 </body>
